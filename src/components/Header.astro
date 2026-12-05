@@ -67,29 +67,20 @@ const linkClass = (active: boolean) => [
         <button
           type="button"
           data-nav-toggle
-          class="icon-btn -mr-2 sm:hidden"
+          class="icon-btn burger -mr-2 sm:hidden"
           aria-label="Open menu"
           aria-expanded="false"
           aria-controls="menu-sheet"
         >
-          <svg viewBox="0 0 24 24" class="size-6" aria-hidden="true">
-            <path class="ink" d="M4 8.2C9 7.4 15 7.8 20 7.6M4.4 15.8C9.6 16.4 14.6 15.8 19.6 16.2" />
-          </svg>
+          <span class="burger-line burger-top" aria-hidden="true"></span>
+          <span class="burger-line burger-bottom" aria-hidden="true"></span>
         </button>
       </div>
     </div>
   </Container>
 
   <div id="menu-sheet" class="menu-sheet sm:hidden" data-menu-sheet hidden>
-    <div class="flex h-20 items-center justify-between px-4">
-      <span></span>
-      <button type="button" class="icon-btn -mr-2" aria-label="Close menu" data-nav-close>
-        <svg viewBox="0 0 24 24" class="size-6" aria-hidden="true">
-          <path class="ink" d="M6 6.4C10.4 10.4 14 14 18 17.8M17.8 6C13.8 10.4 10.4 13.8 6.2 18" />
-        </svg>
-      </button>
-    </div>
-    <nav aria-label="Menu" class="px-6 pt-6">
+    <nav aria-label="Menu" class="px-6 pt-28">
       <ul class="flex flex-col gap-2">
         <li style="--n:0">
           <a href="/" class="menu-link serif" aria-current={path === '/' ? 'page' : undefined}>Home</a>
@@ -121,8 +112,39 @@ const linkClass = (active: boolean) => [
 </header>
 
 <style>
-  /* Phones: the bar stays pinned to the top on a solid ground. */
+  /* Two lines that fold into a cross when the menu opens (Belle's menu button) */
+  .burger {
+    position: relative;
+  }
+  .burger-line {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: hsl(var(--foreground));
+    transition: transform 420ms var(--ease-out-expo);
+  }
+  .burger-top {
+    transform: translate(-50%, -50%) translateY(-4px);
+  }
+  .burger-bottom {
+    transform: translate(-50%, -50%) translateY(4px);
+  }
+  .burger[aria-expanded='true'] .burger-top {
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+  .burger[aria-expanded='true'] .burger-bottom {
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+
+  /* Phones: the bar stays pinned to the top on a solid ground, and stays above the open menu. */
   @media (max-width: 639px) {
+    .head-row {
+      position: relative;
+      z-index: 55;
+    }
     .site-head {
       position: sticky;
       top: 0;
@@ -237,39 +259,36 @@ const linkClass = (active: boolean) => [
   // Phone menu: a full-screen sheet. Elements are re-queried per call because
   // the header is replaced on every Astro navigation.
   const els = () => ({
-    open: document.querySelector<HTMLButtonElement>('[data-nav-toggle]'),
-    close: document.querySelector<HTMLButtonElement>('[data-nav-close]'),
+    toggle: document.querySelector<HTMLButtonElement>('[data-nav-toggle]'),
     sheet: document.querySelector<HTMLElement>('[data-menu-sheet]'),
   })
 
   function setOpen(next: boolean) {
-    const { open, close, sheet } = els()
-    if (!open || !sheet) return
+    const { toggle, sheet } = els()
+    if (!toggle || !sheet) return
     sheet.hidden = !next
-    open.setAttribute('aria-expanded', String(next))
+    toggle.setAttribute('aria-expanded', String(next))
+    toggle.setAttribute('aria-label', next ? 'Close menu' : 'Open menu')
     document.documentElement.style.overflow = next ? 'hidden' : ''
-    if (next) close?.focus()
-    else open.focus({ preventScroll: true })
   }
 
   function initMenu() {
-    const { open, close, sheet } = els()
-    if (!open || !sheet) return
-    document.documentElement.style.overflow = ''
-    open.addEventListener('click', () => setOpen(true))
-    close?.addEventListener('click', () => setOpen(false))
+    const { toggle, sheet } = els()
+    if (!toggle || !sheet) return
+    setOpen(false)
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'))
     sheet.addEventListener('click', (event) => {
       const link = (event.target as HTMLElement).closest('a')
-      if (link && !link.target) {
-        sheet.hidden = true
-        document.documentElement.style.overflow = ''
-      }
+      if (link && !link.target) setOpen(false)
     })
   }
 
   document.addEventListener('keydown', (event) => {
     const { sheet } = els()
-    if (event.key === 'Escape' && sheet && !sheet.hidden) setOpen(false)
+    if (event.key === 'Escape' && sheet && !sheet.hidden) {
+      setOpen(false)
+      els().toggle?.focus()
+    }
   })
   window.matchMedia('(min-width: 640px)').addEventListener('change', (event) => {
     const { sheet } = els()
