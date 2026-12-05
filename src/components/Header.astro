@@ -189,7 +189,17 @@ const linkClass = (active: boolean) => [
     z-index: 50;
     padding: 5.75rem 1.4rem 1.75rem;
     background: hsl(var(--background));
-    box-shadow: 0 24px 40px -28px hsl(26 40% 18% / 0.35);
+  }
+  /* The panel melts into the page instead of ending on a hard edge. */
+  .menu-sheet::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 3.5rem;
+    background: linear-gradient(to bottom, hsl(var(--background)), hsl(var(--background) / 0));
+    pointer-events: none;
   }
   .menu-sheet[hidden] {
     display: none;
@@ -207,7 +217,7 @@ const linkClass = (active: boolean) => [
       clip-path: inset(0 0 100% 0);
     }
     to {
-      clip-path: inset(0 0 0 0);
+      clip-path: inset(0 0 -3.5rem 0);
     }
   }
   .menu-list {
