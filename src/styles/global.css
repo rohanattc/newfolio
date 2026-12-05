@@ -363,9 +363,6 @@
         color: var(--shiki-light);
       }
 
-      .dark & span {
-        color: var(--shiki-dark);
-      }
     }
 
     :not(pre) > code {

@@ -45,6 +45,15 @@
         "value": "instrument sans",
         "createdAt": "2026-12-05T17:08:56.913Z",
         "reason": "kept only for the visitor-card canvas engine, which the approved plan left untouched"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "scripts/og-template.html"
+        ],
+        "createdAt": "2026-12-05T18:23:40.311Z",
+        "reason": "user confirmed warm cream palette (Belle-matched, chose warm cream + cobalt)"
       }
     ]
   }

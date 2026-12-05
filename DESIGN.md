@@ -1,6 +1,6 @@
 ---
 name: rohandev
-description: A sketchbook that ships. Warm paper, espresso ink, one cobalt accent, and hand-drawn doodles that share a single round line.
+description: A sketchbook that ships. Warm paper, espresso ink, one cobalt accent, the owner's own Procreate doodles, and sharp-cornered photographs laid out like a studio portfolio.
 colors:
   paper: "hsl(38 48% 95.5%)"
   paper-card: "hsl(40 52% 98.5%)"
@@ -15,48 +15,45 @@ colors:
   espresso-cream: "hsl(40 42% 94%)"
   espresso-mute: "hsl(36 18% 70%)"
   espresso-link: "hsl(230 100% 84%)"
-  doodle-sky: "hsl(208 72% 74%)"
-  doodle-leaf: "hsl(96 42% 60%)"
-  doodle-tomato: "hsl(9 80% 57%)"
-  doodle-butter: "hsl(44 96% 68%)"
-  error-red: "hsl(0 72% 42%)"
-  night-ground: "hsl(24 26% 7%)"
-  night-card: "hsl(24 22% 10%)"
-  night-ink: "hsl(38 36% 91%)"
-  night-warm-gray: "hsl(34 12% 66%)"
-  night-hairline: "hsl(26 14% 19%)"
-  night-cobalt: "hsl(230 100% 79%)"
+  butter: "hsl(44 96% 68%)"
 typography:
   display:
     fontFamily: "Gambetta, ui-serif, Georgia, serif"
-    fontSize: "clamp(3.4rem, 8vw, 6rem)"
+    fontSize: "clamp(2.92rem, 6vw, 5.16rem)"
     fontWeight: 400
     lineHeight: 0.95
-    letterSpacing: "-0.015em"
-  headline:
-    fontFamily: "Gambetta, ui-serif, Georgia, serif"
-    fontSize: "clamp(2.1rem, 4vw, 2.8rem)"
-    fontWeight: 400
-    lineHeight: 1.05
-    letterSpacing: "-0.015em"
+    letterSpacing: "-0.025em"
   greeting:
     fontFamily: "Gambetta, ui-serif, Georgia, serif"
-    fontSize: "clamp(1.8rem, 1.15rem + 2.1vw, 2.85rem)"
+    fontSize: "clamp(1.85rem, 3.2cqw + 0.4rem, 3.4rem)"
     fontWeight: 400
-    lineHeight: 1.08
+    lineHeight: 1.16
+    letterSpacing: "-0.02em"
+  headline:
+    fontFamily: "Gambetta, ui-serif, Georgia, serif"
+    fontSize: "clamp(1.9rem, 2.4vw + 0.2rem, 2.9rem)"
+    fontWeight: 400
+    lineHeight: 1.15
     letterSpacing: "-0.02em"
   title:
     fontFamily: "Gambetta, ui-serif, Georgia, serif"
-    fontSize: "1.6rem"
+    fontSize: "clamp(1.15rem, 1.35vw, 1.6rem)"
     fontWeight: 400
-    lineHeight: 1.12
-    letterSpacing: "-0.015em"
+    lineHeight: 1.3
+    letterSpacing: "-0.01em"
   body:
     fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.075rem"
+    fontSize: "clamp(1rem, 1.12vw, 1.25rem)"
     fontWeight: 400
-    lineHeight: 1.625
+    lineHeight: 1.8
+    letterSpacing: "0.01em"
     fontFeature: "'ss01', 'cv11'"
+  caption-meta:
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(0.85rem, 1.1vw, 1.25rem)"
+    fontWeight: 400
+    lineHeight: 1.4
+    letterSpacing: "0.01em"
   label:
     fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.875rem"
@@ -69,20 +66,16 @@ typography:
     lineHeight: 1rem
     fontFeature: "'tnum'"
 rounded:
-  input: "12px"
-  sketch: "14px"
-  tile: "16px"
-  sheet: "20px"
-  photo: "22px"
-  cover: "26px"
+  painting: "3px"
+  photo: "6px"
   pill: "999px"
 spacing:
-  gutter: "16px"
-  gutter-sm: "24px"
-  container: "72rem"
+  page-x: "5.4vw"
+  column-gap: "1.4vw"
+  strip-gap: "0.7vw"
+  about-column: "39.2vw"
   prose: "42rem"
-  section: "7rem"
-  section-sm: "10rem"
+  container: "72rem"
 components:
   button-primary:
     backgroundColor: "{colors.espresso-ink}"
@@ -94,49 +87,33 @@ components:
   button-primary-hover:
     backgroundColor: "{colors.cobalt}"
     textColor: "{colors.on-cobalt}"
-  button-outline:
-    backgroundColor: "transparent"
-    textColor: "{colors.espresso-ink}"
-    typography: "{typography.label}"
-    rounded: "{rounded.pill}"
-    padding: "0 20px"
-    height: "44px"
-  button-outline-hover:
-    backgroundColor: "{colors.linen}"
-  button-cream:
-    backgroundColor: "{colors.espresso-cream}"
-    textColor: "{colors.espresso}"
-    rounded: "{rounded.pill}"
-    height: "44px"
   icon-button:
     textColor: "{colors.espresso-ink}"
     rounded: "{rounded.pill}"
     size: "40px"
   icon-button-hover:
     backgroundColor: "{colors.linen}"
-  sheet-card:
-    backgroundColor: "{colors.paper-card}"
-    rounded: "{rounded.sheet}"
-    padding: "40px"
   work-card-photo:
     backgroundColor: "{colors.linen}"
     rounded: "{rounded.photo}"
-  case-pill:
+  painting-tile:
+    backgroundColor: "{colors.linen}"
+    rounded: "{rounded.painting}"
+  project-pill:
     backgroundColor: "{colors.espresso}"
     textColor: "{colors.espresso-cream}"
     rounded: "{rounded.pill}"
     padding: "9px 15px"
-  sketch-window:
-    backgroundColor: "{colors.paper-card}"
-    textColor: "{colors.espresso-ink}"
-    rounded: "{rounded.sketch}"
-    padding: "9px 13px 14px"
-  input-field:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.espresso-ink}"
-    rounded: "{rounded.input}"
-    padding: "0 12px"
-    height: "44px"
+  cursor-dot:
+    backgroundColor: "{colors.espresso-ink}"
+    rounded: "{rounded.pill}"
+    size: "14px"
+  cursor-label:
+    backgroundColor: "{colors.espresso-ink}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.pill}"
+    padding: "0 17px"
+    height: "40px"
   footer:
     backgroundColor: "{colors.espresso}"
     textColor: "{colors.espresso-cream}"
@@ -153,162 +130,150 @@ components:
 
 **Creative North Star: "The Sketchbook That Ships"**
 
-The site reads like Rohan's own drawing pad. A warm paper ground carries espresso ink; the greeting is set in a soft serif and ringed by small hand-drawn doodles (stars, servers, plants, a cat, a guy with a laptop on a horizon line), and the work arrives as big rounded photographs with a little paper window pinned to each, holding a drawn sketch of the system. Everything that is drawn shares one round ink line, so a doodle, a nav icon and an arrow inside a project diagram look like they came from the same pen.
+The site reads like Rohan's own drawing pad laid out as a studio portfolio. A warm paper ground carries espresso ink. The greeting sits in a soft serif inside a scatter of the owner's own Procreate doodles (hearts, sparkles, loops, a cloud, a plane), with his hand-drawn horizon of a cat and a guy at a laptop beneath it. The wordmark and the About portrait are his drawings too. Every drawing is a transparent PNG export, never a coded shape, so the hand in them is real rather than imitated.
 
-Density is low and the pace is generous: large serif statements, short paragraphs of grotesk, wide gaps between sections. Colour is restrained everywhere except inside the drawings, where four soft fills (sky, leaf, tomato, butter) wash in slightly off the line like a quick brush pass. Cobalt is the only accent and it only means "you can act here": links, focus, the current page. The footer is a curved espresso field that closes every page with a large serif invitation and pills you can pick up and throw.
+The layout follows a quiet gallery logic: wide side margins, a two-column masonry of photographs with sharp 6px corners, captions left and meta right, a strip of paintings at their natural proportions, and an About page that is one narrow centred column. Density is low and type is large; colour is restrained to paper, ink, warm gray and one cobalt accent for links and focus. The page closes on a curved espresso footer with a serif invitation and tags you can pick up and throw. A round custom cursor (mouse and trackpad only) is the one constant companion: it swells over links and becomes a "View project" pill over cards.
 
-The world explicitly replaces the earlier candidate-record look (cobalt band, hairline panels, stage rail) and the older black bento with pixel fonts; none of those devices return.
+The site is light only. It replaces the earlier candidate-record look (cobalt band, hairline panels, stage rail), the black bento with pixel fonts, and the previous coded-SVG sketchbook (rounded 22px photos, sketch windows pinned to photos, the How I build section, the floating call to action and the dark theme); none of those return.
 
 **Key Characteristics:**
-- Warm paper ground, espresso ink; the dark theme inverts to an espresso ground with paper ink.
-- One round ink line for every drawn thing; four soft doodle fills live only inside drawings.
-- Gambetta speaks; Hanken Grotesk works; JetBrains Mono only stamps dates, meta and sketch filenames.
-- Photographs are large, rounded and warm-graded; a paper sketch window floats on them.
-- Controls are pills that squash when pressed.
-- Cobalt is the single accent for links, focus and the active nav state.
+- Warm paper ground, espresso ink, light only.
+- The owner's own drawings, as transparent PNGs, for every doodle, the wordmark, the horizon and the portrait.
+- Gambetta speaks; Hanken Grotesk works; JetBrains Mono only stamps the footer meta and the stamp ring.
+- Photographs are sharp-cornered (6px), paintings sharper (3px); pills are only for buttons, tags and the cursor label.
+- Wide 5.4vw side margins and a two-column wide/tall masonry.
+- Cobalt is the single accent for links, focus and selection.
 
 ## Colors
 
-A paper-and-espresso palette with one cobalt accent and four doodle fills that never leave the drawings.
+A paper-and-espresso palette with one cobalt accent; the drawings carry their own colour.
 
 ### Primary
-- **Cobalt Ink** (cobalt; night-cobalt in dark): links (drawn under with a faint cobalt scribble), the focus ring, text selection, the hand-drawn underline under the current nav item, and the hover state of the espresso pill. In dark it lifts to a soft periwinkle so it holds AA on the espresso ground.
+- **Cobalt Ink** (cobalt): text links in project write-ups and the "All work" back link (with a faint drawn cobalt underline), the focus ring, text selection, the skip link, and the hover state of the ink pill. Its tile colour is also the favicon's.
 
 ### Secondary
-- **Espresso Field** (espresso): the footer, the case-study pill on photos, and the cream-on-espresso pills. Its own text set is **Espresso Cream** (espresso-cream) for type, **Espresso Mute** (espresso-mute) for secondary copy and mono meta, and **Pale Cobalt** (espresso-link) for links on the field.
+- **Espresso Field** (espresso): the footer, the touch-device "View project" pill on cards. Its text set is **Espresso Cream** (espresso-cream) for type and the cursor on the footer, **Espresso Mute** (espresso-mute) for secondary copy, mono meta and the stamp, and **Pale Cobalt** (espresso-link) for links on the field.
 
 ### Tertiary
-- **Sky** (doodle-sky), **Leaf** (doodle-leaf), **Tomato** (doodle-tomato), **Butter** (doodle-butter): fills inside doodles, the footer stamp's star, the first step of a sketch window, and the key node of a project diagram. Each has a dimmer dark-theme value in `.dark`. Butter is the most used; it marks the starting point in sketches and diagrams.
+- **Butter** (butter): the star in the footer stamp, the phone menu star, and the key node in project diagrams. Nothing else.
 
 ### Neutral
-- **Paper** (paper): the page ground in light.
-- **Paper Card** (paper-card): dashed sheets, the dialog, the sketch window.
-- **Espresso Ink** (espresso-ink): all body and heading type in light; also the doodle line colour and the primary pill fill.
-- **Warm Gray** (warm-gray): the second line of two-tone headlines, captions, supporting copy, inactive nav.
-- **Linen** (linen): image placeholders, hover fills for outline and icon buttons, the dotted backdrop behind About's sketches.
-- **Hairline** (hairline): rules between accordion rows and above meta lists.
-- **Pencil** (pencil): input strokes, the dashed sheet border (at 55%), outline pill borders (at 60 to 70%), the scrollbar thumb.
-- **Night ground, card, ink, warm gray, hairline**: the dark-theme counterparts; the espresso field becomes the ground and paper becomes the ink.
+- **Paper** (paper): the page ground everywhere, and the cursor's text.
+- **Paper Card** (paper-card): the table-of-contents sheet and code blocks on project pages.
+- **Espresso Ink** (espresso-ink): all body and heading type, the primary pill, the cursor dot, and the line colour in project diagrams.
+- **Warm Gray** (warm-gray): the second line of the greeting, the strip heading's lead, About body copy, card meta, inactive nav, dates.
+- **Linen** (linen): placeholders under photos and paintings, icon-button hover.
+- **Hairline** (hairline): rules between About rows and above the project facts.
+- **Pencil** (pencil): the dashed sheet border (at 55%), the scrollbar thumb.
 
 ### Named Rules
-**The One Accent Rule.** Cobalt means "act here" and nothing else: links, focus, selection, the current page. It never fills a section, a card, or a decorative shape.
+**The One Accent Rule.** Cobalt means "act here" and nothing else: links, focus, selection. It never fills a section, a card, or a decorative shape.
 
-**The Fills Stay Inside The Lines Rule.** Sky, leaf, tomato and butter appear only inside drawn things (doodles, the stamp, sketch steps, diagram key nodes). They are never text colours, button fills, or section backgrounds.
+**The Drawings Bring Their Own Colour Rule.** Colour beyond paper, ink and cobalt comes from the owner's Procreate exports and paintings. Interface chrome does not add new hues to compete with them; butter is the only interface fill and it stays a small accent inside a drawn shape.
 
-**The Warm Grade Rule.** Every project photograph gets a warm multiply grade (hsl(32 70% 52% / 0.14) in light; a flat hsl(24 40% 6% / 0.28) wash in dark) so stock photos sit inside the paper palette.
+**The Warm Grade Rule.** The project page cover gets a warm multiply wash (hsl(32 70% 52% / 0.14)) so photographs sit inside the paper palette.
 
 ## Typography
 
-**Display Font:** Gambetta, roman and italic (with ui-serif, Georgia)
+**Display Font:** Gambetta 400, 500 and italic, Indian Type Foundry via Fontshare, ITF Free Font License (with ui-serif, Georgia)
 **Body Font:** Hanken Grotesk, variable (with the system sans stack), features ss01 and cv11 on
 **Label/Mono Font:** JetBrains Mono, variable (with the system mono stack)
 
-**Character:** A soft, slightly literary serif carries every statement and caption, always at weight 400; a clean warm grotesk does the work underneath. Mono is a rubber stamp, not a voice. Instrument Sans ships only for the visitor-card canvas and is never used in page type.
+**Character:** A soft, slightly literary serif at weight 400 carries every statement, heading and caption; a clean warm grotesk does the reading and the meta underneath. Mono is a rubber stamp, not a voice.
 
 ### Hierarchy
-- **Display** (400, 3.4rem to 6rem, 0.95): project page titles; the footer closer and the 404 title sit in the same register (2.9rem to 4.5rem, 0.98 to 1).
-- **Headline** (400, 2.1rem to 2.8rem, 1.05 to 1.1): section headings, with the drawn underline beneath; About's opening statement sits just above it (2.6rem to 3.4rem, 1.02).
-- **Greeting** (400, clamp 1.8rem to 2.85rem, 1.08, -0.02em): the home greeting only; three centred lines, first in ink, the rest in warm gray.
-- **Title** (400, 1.45rem to 1.65rem, 1.12): work card captions, How I build steps, Keep reading captions, the 404 link rows (1.8rem).
-- **Body** (400, 1rem to 1.075rem, 1.625): supporting paragraphs in warm gray, held to 36 to 40ch beside drawings and to a 42rem column in project write-ups (prose-lg from 640px).
-- **Label** (600, 0.875rem): pill text, accordion org names (1.05rem), link text such as "View the easel".
-- **Meta** (400 mono, 0.75rem, tabular numerals): dates in the experience accordion, the footer copyright and link-column labels, and the sketch window filename (0.66rem).
+- **Display** (400, 2.92rem to 5.16rem, 0.95): project page titles; the footer closer (2.49rem to 3.85rem, 0.98) and the 404 title sit in the same register.
+- **Greeting** (400, clamp 1.85rem to 3.4rem scaled to the hero box, 1.16): the home greeting only; first line ink, second in warm gray.
+- **Headline** (400, clamp 1.9rem to 2.9rem, 1.15): the About opening line, "My Work", the paintings strip heading (1.75rem to 2.75rem, 1.22), "Keep reading".
+- **Title** (400, clamp 1.15rem to 1.6rem, 1.3): work card captions (held to 22em), Keep reading captions, the 404 link rows.
+- **Body** (400 grotesk, clamp 1rem to 1.25rem, 1.8, warm gray): About paragraphs and experience details; project write-ups use a 42rem prose column.
+- **Caption meta** (400 grotesk, clamp 0.85rem to 1.25rem, warm gray): the right-hand meta on work cards (project name, role, year), About row roles and dates, the "View all" link.
+- **Label** (600, 0.875rem): pill text, About row org names (1.02rem to 1.35rem).
+- **Meta** (400 mono, 0.75rem, tabular numerals): the footer copyright and link-column labels, and the rotating stamp text. Nothing else.
 
 ### Named Rules
-**The Two-Ink Headline Rule.** Big serif statements are split in two tones: the lead phrase in ink, the rest in warm gray (or the reverse, with the ink phrase in italic). Hierarchy happens inside the headline instead of through extra labels or size jumps.
+**The Two-Ink Headline Rule.** Serif statements split into ink and warm gray: the greeting's first line in ink, the rest gray; the strip heading gray with its last words in ink. Hierarchy happens inside the line instead of through extra labels.
 
-**The Italic Turn Rule.** Italic Gambetta marks the turned phrase or the current thing: the emphasised half of a headline, the active link in the phone menu, a hovered 404 row. It is never used for body text.
+**The Italic Turn Rule.** Italic Gambetta marks the turned phrase or the current thing: the second line of the footer closer, the active link in the phone menu. It is never used for body text.
 
-**The Mono Is A Stamp Rule.** JetBrains Mono is for dates, meta and sketch filenames only. It never sets a headline, a button, or a label above a headline.
+**The Mono Is A Stamp Rule.** JetBrains Mono is for the footer meta and the stamp only. It never sets a headline, a button, card meta, or a label above a headline.
 
 ## Layout
 
-A centred single column inside a 72rem container (16px gutters, 24px from 640px, notch-safe in landscape). The hero field widens to 76rem and fills most of the first screen (clamp 560px to 720px tall), with doodles placed by percentage and a separate arrangement on phones; the greeting sits centred at about 45% height and a horizon line spans the field near the bottom. The top edge of the first work photos peeks above the fold.
+Pages run edge to edge inside wide side margins of 5.4vw (never under 1.25rem, notch-safe). On Home the hero is a box the width of the horizon drawing (70.6vw, up to 1180px, aspect 1413/790); every doodle is placed by percentage of that box and sized in container units, so the arrangement scales as one piece. The greeting is centred at about 52% height with the ink pill and status beside it, and the horizon sits along the bottom. Tablets widen the box to 88vw; phones drop the scattered doodles and keep the greeting and horizon.
 
-Work cards run one per row on phones and two columns from 640px, with the right column dropped 2.5rem for a loose, hand-placed stagger (row gap 3.5rem to 5rem, column gap 1.75rem to 2.75rem). Sections are separated by large vertical gaps (7rem, 10rem from 640px). The easel strip on Home breaks the container and scrolls sideways with snap, its tiles tilted by a degree or two. Project pages use a three-track grid with a 42rem prose column and the table of contents beside it. About's How I build pins its step list on wide screens beside a stage of sketches; below 1024px each step becomes a dashed sheet with its sketch inline.
+Work is a two-column masonry from 640px with a 1.4vw column gap: each column alternates a wide frame (878/448) and a tall frame (878/660), offset so the columns stagger. Phones collapse to one column in project order. A large gap (6rem to 11rem) leads to the paintings strip: a heading left and a "View all" link right, then a sideways-scrolling row of paintings at natural aspect (15rem to 32rem tall, 0.7vw gaps, snap to start, the 5.4vw margin kept as scroll padding).
 
-Breakpoints follow Tailwind: 640px (two columns, desktop nav), 768px, 1024px (sticky story, larger doodles), 1280px (the hero greeting width relaxes).
+About is one centred column (39.2vw, up to 46rem; 84vw below 1024px): the portrait drawing, the serif heading, gray body, then "My Work" and Education as rows split by hairlines. Project pages keep a 72rem container for the header and cover and a three-track grid with a 42rem prose column and the table of contents beside it.
+
+Breakpoints follow Tailwind: 640px (two columns, desktop nav, doodles appear), 1024px (hero box and About column narrow to their desktop widths).
 
 ## Elevation & Depth
 
-Mostly flat: content sits on paper and is separated by dashed hairlines, solid rules and space. Shadow is reserved for things that float above the page: the floating call to action, the tilted easel tiles, the visitor-card dialog, and the sketch window lifted off a photograph. Shadows are warm, long and soft, tinted toward espresso, never grey and never hard-offset.
-
-### Shadow Vocabulary
-- **Paper lift** (`box-shadow: var(--card-shadow)`; light: `0 1px 2px hsl(26 30% 20% / 0.06), 0 18px 40px -24px hsl(26 40% 18% / 0.28)`): floating pills, easel tiles, the dialog. Dark uses a near-black drop with a faint top highlight.
-- **Window lift** (`box-shadow: 0 1px 2px hsl(26 30% 10% / 0.12), 0 24px 48px -20px hsl(26 40% 8% / 0.55)`): the sketch window resting on a photo, deeper because it sits on imagery.
+Flat. Content sits on paper and is separated by space and hairlines; there are no card shadows anywhere in the flow. Depth comes from the photographs themselves, the doodles' slow motion, and the cursor hovering above everything. The only cast shadow is on the Easel, where paintings slide over the room's title and throw a long warm shade (room-shade) onto the wall.
 
 ### Named Rules
-**The Only Floaters Cast Shadows Rule.** A surface gets a shadow only if it sits on top of something else (a photo, the scrolling page, a backdrop). Cards in the flow are flat with a dashed hairline.
+**The Flat Page Rule.** No surface on the page gets a box shadow. If something must read as above, it moves (pop, rock, scale) rather than lifts.
 
 ## Shapes
 
-Soft and round throughout. Controls are full pills. Photos are generously rounded (22px work cards, 26px project covers dropping to 20px on phones, 18px Keep reading thumbnails, 16px easel tiles); dashed sheets are 20px, the sketch window 14px, inputs 12px. Inside sketches the boxes are deliberately uneven (9px 11px 8px 12px) and tilted about a degree, alternating, so they read as drawn rather than set. Small rotations of one to two degrees recur on sketch windows, easel tiles and doodles, and straighten on hover.
+Sharp and quiet. Photographs and the project cover take 6px corners, paintings 3px, the table-of-contents sheet and focus ring 6px. Nothing in the layout is generously rounded. Full pills are reserved for things you press or pick up: the ink button, icon buttons, the footer tags, the touch "View project" pill and the cursor label. The footer opens with a wide elliptical arc rising out of the espresso field, so every page ends on a curve.
 
-The footer opens with a wide elliptical arc rising out of the espresso field, so every page ends on a curve rather than a straight edge. Dashed lines mean a drawn boundary (sheets, the sketch window title bar, diagram boundaries, planned paths); dotted lines mean a secondary flow in diagrams.
+The hand shows in the drawings, not the boxes: each doodle carries its own tilt (up to about 12 degrees) and rocks gently on its own rhythm. Interface shapes stay straight.
 
 ### Named Rules
-**The One Line Rule.** Every drawn thing uses the same ink line: round caps, round joins, 2.25px, non-scaling, in doodle-ink (which flips to paper in dark). Doodles, drawn nav icons, arrows and underlines all inherit it; nothing is drawn with a thinner, thicker or square-capped line.
+**The Six Pixel Rule.** Containers, photographs and sheets use 6px corners or less. A pill is a control, never a card.
+
+**The Owner's Hand Rule.** Every drawing on the site (doodles, wordmark, horizon, portrait, and any new illustration) is the owner's own Procreate export saved as a transparent PNG. Do not redraw them as SVG, trace them, or fill gaps with generated or stock illustration.
 
 ## Components
 
 ### Buttons
-Espresso pills that squash when pressed.
-- **Shape:** full pill, 44px tall, 20px side padding; the floating call to action uses 48px.
-- **Primary:** espresso-ink fill with paper text (inverts automatically in dark), label weight.
-- **Hover / Focus:** primary turns cobalt with white text over 250ms; outline fills with linen and its border firms to ink. Pressing squashes the pill to scale(0.94, 0.9) in 90ms and it springs back on a 380ms overshoot curve. Focus is the global 2px cobalt ring at 3px offset.
-- **Outline:** transparent with a pencil border at 70%. **Cream:** espresso-cream fill with espresso text, for use on the espresso field.
-- **Icon button:** a 40px round target with no fill at rest, linen on hover, squash to 0.9 on press; the theme toggle and back-to-top add a faint pencil border.
-
-### Chips
-- **Style:** the Tools list on About and the footer tags are outlined pills (pencil at 60% on paper; cream at 75%, 1.5px, on espresso). No filled chips.
-- **State:** footer tags can be picked up, dragged and thrown; they spring home with one or two overshoots and grow slightly while held.
-
-### Cards / Containers
-- **Corner Style:** 20px for sheets, 22px for photo cards.
-- **Background:** paper-card for sheets; photos fill their card edge to edge over a linen placeholder.
-- **Shadow Strategy:** flat (see Elevation & Depth); only floating things lift.
-- **Border:** sheets use a 1px dashed pencil border at 55%. Photo cards have no border.
-- **Internal Padding:** 24px on phones and 40px (56px sides from 1024px) on the Claim Yours sheet; 20 to 24px on story sheets.
-
-### Inputs / Fields
-- **Style:** 44px tall, paper fill, 1px pencil stroke, 12px corners.
-- **Focus:** the global cobalt ring.
-- **Error:** the border turns error-red with a short red message under the field.
-
-### Navigation
-- **Style:** the handwritten "rohan" wordmark centred, two links on each side in Hanken Grotesk (0.95rem); inactive links in warm gray, ink on hover.
-- **Active:** ink text with a short hand-drawn cobalt scribble under it.
-- **Mobile:** a two-stroke drawn menu icon opens a full-screen paper sheet that grows as a circle from the button; links are huge serif words that rise in with a slight tilt, the current one in italic ink, with a butter star doodle in the corner and the theme toggle at the foot.
+An ink pill that squashes when pressed.
+- **Shape:** full pill, 44px tall, 20px side padding.
+- **Primary:** espresso-ink fill with paper text, label weight ("Let's chat" in the hero).
+- **Hover / Focus:** turns cobalt with white text over 250ms. Pressing squashes it to scale(0.94, 0.9) in 90ms and it springs back on a 380ms overshoot curve. Focus is the global 2px cobalt ring at 3px offset with 6px corners.
+- **Icon button:** a 40px round target with no fill at rest, linen on hover, squash to 0.9 on press (the phone menu open and close buttons).
 
 ### Work Card
-A large rounded photograph (4:3.2) with the warm grade, a paper sketch window tilted -2deg in the lower left, and the caption below in serif with the project name and role in grotesk on the right. On hover the photo slowly scales to 1.06, the window straightens and lifts 4px, and an espresso "View case study" pill trails the cursor; on touch the pill rests in the top-right corner.
+A sharp-cornered photograph (6px) in a wide or tall frame over a linen placeholder, then a caption row: the serif caption on the left and grotesk meta (project name, role, year) in warm gray on the right; the row stacks below 520px. With a mouse the photo scales to 1.04 over 1100ms and the cursor carries the "View project" label. On touch an espresso "View project" pill with a drawn arrow sits in the top-right corner; it also appears on keyboard focus.
 
-### Sketch Window
-A small paper window with three drawn dots, a mono filename ("aegis.sketch"), and a row of hand-drawn boxes joined by drawn arrows; the first box is washed in butter. It stays light paper with espresso ink in both themes, because it is a physical object resting on a photo.
+### Paintings Strip
+The owner's paintings at their natural aspect, 3px corners, linen behind, in a sideways scroller that snaps to each piece. Hover scales a painting to 1.03 over 900ms; every tile opens the Easel and shows "View easel" on the cursor. A plain "View all" text link in warm gray sits at the heading's right edge and turns ink on hover.
 
-### Drawn Underlines
-Headlines that open a section carry a short double-stroke cobalt scribble beneath them (up to 7.5rem wide). Inline links carry a single faint cobalt scribble that dims with the link on hover.
+### Cursor
+A 14px espresso-ink dot that trails the pointer (mouse and trackpad only; touch never sees it, and text fields keep the text cursor). Over links, buttons, summaries, tags and doodles it swells to a 42px ring (ink at 14% with a 1.5px ink inset line). Over anything labelled it becomes a 40px pill with the label and a drawn arrow ("View project", "View easel"). Size changes ease over 320ms; it squashes to 0.82 on press; on the espresso footer it turns cream. Under reduced motion it follows without lag. The Easel keeps the system pointer.
 
-### Experience Accordion
-Rows split by hairlines: org in label weight, role in warm gray, dates in mono on the right, and a drawn plus that rotates to a cross (135deg, spring curve) as the row opens with a height transition.
+### Hero Doodles
+About two dozen of the owner's doodles placed around the greeting. They pop in one after another (700ms, 45ms apart, from 0.7 scale), then rock gently forever, each on its own 2.6 to 4s cycle and offset. Hovering a doodle makes it shake faster (420ms, 9 degrees, slight scale up). They are decorative (hidden from assistive tech) and hidden on phones.
+
+### About Rows
+Rows split by hairlines: org in label weight, role in warm gray below, dates in warm gray on the right, and a two-stroke plus that turns 90 degrees on hover and rotates to a cross (135 degrees, spring curve, 450ms) as the row opens with a 500ms height transition. A small uppercase "Education" label separates the school rows from the work rows.
+
+### Navigation
+- **Style:** the handwritten "rohan" wordmark (a PNG) centred, Work and Easel to the left, About and Resume to the right, spaced in vw so the bar scales with the window (0.95rem to 1.4rem); inactive links warm gray, ink on hover and when current.
+- **Mobile:** a two-stroke drawn menu icon opens a full-screen paper sheet that grows as a circle from the button; links are huge serif words that rise in with a slight tilt, the current one in italic ink, with a butter star in the corner.
 
 ### Footer
-A curved espresso field: arc top, a large two-line serif closer with draggable tags around it, a short invitation with pale-cobalt links, then the wordmark, link columns, a slowly turning ring stamp with a butter star, and the theme toggle.
+A curved espresso field: arc top, a large two-line serif closer (second line italic) with five outlined cream tags around it that can be dragged and thrown and spring home, a short invitation with pale-cobalt links, then the cream wordmark, mono-labelled link columns, and a slowly turning ring stamp with a butter star.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** draw every new illustration, icon or arrow with the shared ink line (2.25px, round caps and joins, non-scaling, doodle-ink).
-- **Do** keep doodle fills inside drawings and set them slightly off the line, like a brush pass.
+- **Do** use the owner's own Procreate exports (transparent PNG in `src/assets/doodles/`) for any doodle, mark or illustration.
+- **Do** keep side margins at 5.4vw and lay work out as the two-column wide (878/448) and tall (878/660) masonry.
+- **Do** keep containers and photographs at 6px corners or less (3px for paintings).
 - **Do** set statements in Gambetta at 400 and split them into ink and warm gray, with italic for the turned phrase.
-- **Do** make every control a pill that squashes on press and springs back.
-- **Do** define any new colour for both `:root` and `.dark` and check AA contrast in both.
+- **Do** give clickable regions a `data-cursor` label when the cursor should name the action.
 - **Do** gate hover effects to `(hover: hover)` and give every new animation a reduced-motion path.
 
 ### Don't:
-- **Don't** use cobalt for anything but links, focus, selection and the current page.
-- **Don't** use JetBrains Mono for headlines, buttons, or labels set above headlines.
-- **Don't** set page type in Instrument Sans; it exists for the visitor-card canvas only.
-- **Don't** add shadows to cards in the flow, and never use hard-offset shadows.
+- **Don't** add a dark theme, a theme toggle, or any `.dark` token; the site is light only.
+- **Don't** use cobalt for anything but links, focus and selection.
+- **Don't** round cards or photos past 6px, or use a pill shape for anything that is not a button, tag or the cursor label.
+- **Don't** add box shadows to anything in the page flow, and never use hard-offset shadows.
+- **Don't** draw doodles or illustrations as coded SVG, and don't pin sketch windows or other overlays onto photographs.
+- **Don't** use JetBrains Mono for headlines, buttons, card meta, or labels above headlines.
+- **Don't** bring back the floating call to action, back-to-top, the Claim Yours card, or the How I build section.
 - **Don't** bring back the candidate-record devices (cobalt band, hairline panels, stage rail) or the black bento and pixel fonts.
 - **Don't** use emojis or em dashes anywhere (owner rule).

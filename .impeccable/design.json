@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-05T00:00:00Z",
+  "generatedAt": "2026-12-05T12:00:00Z",
   "title": "Design System: rohandev",
   "extensions": {
     "colorMeta": {
@@ -212,55 +212,7 @@
           "#E5EAFF"
         ]
       },
-      "doodle-sky": {
-        "role": "tertiary",
-        "displayName": "Sky",
-        "canonical": "hsl(208 72% 74%)",
-        "hex": "#8DC0EC",
-        "tonalRamp": [
-          "#0B2842",
-          "#12436E",
-          "#195E9A",
-          "#2078C5",
-          "#3A92DF",
-          "#73B1E8",
-          "#B0D3F2",
-          "#E9F3FB"
-        ]
-      },
-      "doodle-leaf": {
-        "role": "tertiary",
-        "displayName": "Leaf",
-        "canonical": "hsl(96 42% 60%)",
-        "hex": "#90C46E",
-        "tonalRamp": [
-          "#233616",
-          "#3A5B25",
-          "#527F34",
-          "#69A343",
-          "#83BC5C",
-          "#A7D08B",
-          "#CDE4BE",
-          "#F1F8ED"
-        ]
-      },
-      "doodle-tomato": {
-        "role": "tertiary",
-        "displayName": "Tomato",
-        "canonical": "hsl(9 80% 57%)",
-        "hex": "#E9543A",
-        "tonalRamp": [
-          "#451108",
-          "#731C0D",
-          "#A12712",
-          "#CF3217",
-          "#E84C30",
-          "#EF806C",
-          "#F6B7AC",
-          "#FCEBE8"
-        ]
-      },
-      "doodle-butter": {
+      "butter": {
         "role": "tertiary",
         "displayName": "Butter",
         "canonical": "hsl(44 96% 68%)",
@@ -275,118 +227,6 @@
           "#FDE6A5",
           "#FEF8E6"
         ]
-      },
-      "error-red": {
-        "role": "error",
-        "displayName": "Error Red",
-        "canonical": "hsl(0 72% 42%)",
-        "hex": "#B81E1E",
-        "tonalRamp": [
-          "#420B0B",
-          "#6E1212",
-          "#9A1919",
-          "#C52020",
-          "#DF3A3A",
-          "#E87373",
-          "#F2B0B0",
-          "#FBE9E9"
-        ]
-      },
-      "night-ground": {
-        "role": "neutral",
-        "displayName": "Night Ground (dark background)",
-        "canonical": "hsl(24 26% 7%)",
-        "hex": "#16110D",
-        "tonalRamp": [
-          "#30241C",
-          "#503C2F",
-          "#705542",
-          "#916D55",
-          "#AA866E",
-          "#C3A998",
-          "#DDCFC5",
-          "#F6F2EF"
-        ]
-      },
-      "night-card": {
-        "role": "neutral",
-        "displayName": "Night Card (dark card)",
-        "canonical": "hsl(24 22% 10%)",
-        "hex": "#1F1814",
-        "tonalRamp": [
-          "#2F251E",
-          "#4E3D32",
-          "#6D5546",
-          "#8C6E5A",
-          "#A58773",
-          "#BFAA9B",
-          "#DBCFC7",
-          "#F5F2EF"
-        ]
-      },
-      "night-ink": {
-        "role": "neutral",
-        "displayName": "Night Ink (dark foreground)",
-        "canonical": "hsl(38 36% 91%)",
-        "hex": "#F0EAE0",
-        "tonalRamp": [
-          "#342A18",
-          "#574629",
-          "#796239",
-          "#9C7E49",
-          "#B69763",
-          "#CBB590",
-          "#E2D6C1",
-          "#F7F3EE"
-        ]
-      },
-      "night-warm-gray": {
-        "role": "neutral",
-        "displayName": "Night Warm Gray (dark muted text)",
-        "canonical": "hsl(34 12% 66%)",
-        "hex": "#B3AA9E",
-        "tonalRamp": [
-          "#2B2722",
-          "#474138",
-          "#645B4F",
-          "#817565",
-          "#9A8E7E",
-          "#B7AFA4",
-          "#D7D2CC",
-          "#F4F2F1"
-        ]
-      },
-      "night-hairline": {
-        "role": "neutral",
-        "displayName": "Night Hairline (dark border)",
-        "canonical": "hsl(26 14% 19%)",
-        "hex": "#37302A",
-        "tonalRamp": [
-          "#2C2621",
-          "#493F37",
-          "#66584D",
-          "#837163",
-          "#9C8A7C",
-          "#B9ACA2",
-          "#D8D0CB",
-          "#F4F2F0"
-        ]
-      },
-      "night-cobalt": {
-        "role": "primary",
-        "displayName": "Night Cobalt (dark primary)",
-        "canonical": "hsl(230 100% 79%)",
-        "hex": "#94A6FF",
-        "tonalRamp": [
-          "#000D4C",
-          "#001580",
-          "#001EB2",
-          "#0026E6",
-          "#1A40FF",
-          "#5C77FF",
-          "#A3B2FF",
-          "#E5EAFF"
-        ]
       }
     },
     "typographyMeta": {
@@ -394,63 +234,52 @@
         "displayName": "Display",
         "purpose": "Project page titles; the footer closer and 404 title in the same register."
       },
-      "headline": {
-        "displayName": "Headline",
-        "purpose": "Section headings with the drawn underline; About opening statement."
-      },
       "greeting": {
         "displayName": "Greeting",
-        "purpose": "The home greeting only: three centred lines, first ink, rest warm gray."
+        "purpose": "The home greeting only: first line ink, second warm gray."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "About opening line, My Work, the paintings strip heading, Keep reading."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Work card captions, How I build steps, Keep reading captions, 404 rows."
+        "purpose": "Work card captions, Keep reading captions, 404 link rows."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Supporting paragraphs in warm gray, 36 to 40ch beside drawings, 42rem in write-ups."
+        "purpose": "About paragraphs and experience details in warm gray; 42rem prose column in write-ups."
+      },
+      "caption-meta": {
+        "displayName": "Caption Meta",
+        "purpose": "Right-hand meta on work cards, About row roles and dates, the View all link."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Pill text, accordion org names, link text."
+        "purpose": "Pill text and About row org names."
       },
       "meta": {
         "displayName": "Meta",
-        "purpose": "Dates, footer copyright and column labels, sketch filenames. Nothing else."
+        "purpose": "Footer copyright, footer column labels and the stamp ring. Nothing else."
       }
     },
     "shadows": [
       {
-        "name": "paper-lift",
-        "value": "0 1px 2px hsl(26 30% 20% / 0.06), 0 18px 40px -24px hsl(26 40% 18% / 0.28)",
-        "purpose": "--card-shadow (light). Floating pills, easel tiles, the dialog. Dark: 0 1px 0 hsl(40 40% 90% / 0.03), 0 20px 44px -24px hsl(0 0% 0% / 0.8)."
-      },
-      {
-        "name": "window-lift",
-        "value": "0 1px 2px hsl(26 30% 10% / 0.12), 0 24px 48px -20px hsl(26 40% 8% / 0.55)",
-        "purpose": "The sketch window resting on a photograph."
+        "name": "room-shade",
+        "value": "-2rem 0 3.5rem -1.25rem hsl(24 30% 6% / 0.55), 0 1.5rem 3rem -1rem hsl(24 30% 6% / 0.4)",
+        "purpose": "Easel only: paintings casting onto the room title as they slide over it. Nothing in the page flow has a shadow."
       }
     ],
     "motion": [
       {
         "name": "ease-out-expo",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "--ease-out-expo. Default for reveals, photo zooms, sheet and pill movement."
-      },
-      {
-        "name": "ease-reveal",
-        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
-        "purpose": "--ease-reveal. The theme-toggle circle reveal."
+        "purpose": "--ease-out-expo. Default for reveals, photo zooms, the cursor resize, the menu sheet and the doodle pop."
       },
       {
         "name": "ease-spring-out",
         "value": "cubic-bezier(0.3, 2.2, 0.6, 1)",
-        "purpose": "--ease-spring-out. Overshoot when pills and icon buttons spring back from a press; the accordion plus."
-      },
-      {
-        "name": "dur-fast",
-        "value": "150ms",
-        "purpose": "--dur-fast."
+        "purpose": "--ease-spring-out. Overshoot when pills and icon buttons spring back from a press; the About row plus."
       },
       {
         "name": "dur-base",
@@ -458,14 +287,9 @@
         "purpose": "--dur-base. Colour and border state changes."
       },
       {
-        "name": "dur-reveal",
-        "value": "650ms",
-        "purpose": "--dur-reveal. Theme reveal."
-      },
-      {
         "name": "press-squash",
         "value": "scale(0.94, 0.9) over 90ms, release 380ms ease-spring-out",
-        "purpose": "Every pill; icon buttons squash to 0.9."
+        "purpose": "The ink pill; icon buttons squash to 0.9."
       },
       {
         "name": "rise",
@@ -473,9 +297,29 @@
         "purpose": "Scroll reveal on [data-rise] blocks, opted in by JS."
       },
       {
-        "name": "draw-in",
-        "value": "stroke-dashoffset 1 to 0 over 1100ms cubic-bezier(0.45, 0, 0.2, 1), fills wash in 650ms later",
-        "purpose": "Hero doodles sketch themselves outward from the greeting; skipped under reduced motion."
+        "name": "doodle-pop",
+        "value": "opacity 0, translateY(+10%), scale(0.7) to rest, 700ms ease-out-expo, 120ms + 45ms per doodle",
+        "purpose": "Hero doodles appear one after another."
+      },
+      {
+        "name": "doodle-jitter",
+        "value": "rotate -3.5deg to 3.5deg with 1px bob, ease-in-out, 2.6s to 4s per doodle, staggered negative delays, infinite",
+        "purpose": "Hero doodles rock gently on their own rhythm."
+      },
+      {
+        "name": "doodle-shake",
+        "value": "rotate +/-9deg and scale 1.06, 420ms ease-in-out, infinite while hovered",
+        "purpose": "Hover on a hero doodle (hover devices only)."
+      },
+      {
+        "name": "photo-zoom",
+        "value": "scale 1.04 over 1100ms ease-out-expo (paintings 1.03 over 900ms)",
+        "purpose": "Hover on work cards and painting tiles."
+      },
+      {
+        "name": "cursor-follow",
+        "value": "lerp 0.55 per frame; size 320ms ease-out-expo; press scale 0.82",
+        "purpose": "The round cursor; no lag under reduced motion."
       }
     ],
     "breakpoints": [
@@ -484,83 +328,67 @@
         "value": "640px"
       },
       {
-        "name": "md",
-        "value": "768px"
-      },
-      {
         "name": "lg",
         "value": "1024px"
-      },
-      {
-        "name": "xl",
-        "value": "1280px"
       }
     ]
   },
   "components": [
     {
-      "name": "Espresso Pill (primary)",
+      "name": "Ink Pill (primary)",
       "kind": "button",
       "refersTo": "button-primary",
       "description": "The main action: ink-filled pill that turns cobalt on hover and squashes when pressed.",
       "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Let's chat</a>",
-      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 999px; font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 600; text-decoration: none; border: 0; cursor: pointer; transition: background-color 250ms, color 250ms, border-color 250ms, transform 380ms cubic-bezier(0.3, 2.2, 0.6, 1); } .ds-btn:active { transform: scale(0.94, 0.9); transition-duration: 250ms, 250ms, 250ms, 90ms; } .ds-btn:focus-visible { outline: 2px solid hsl(var(--ring, 232 91% 55%)); outline-offset: 3px; } .ds-btn-primary { background: hsl(var(--foreground, 26 28% 9%)); color: hsl(var(--background, 38 48% 95.5%)); } .ds-btn-primary:hover { background: hsl(var(--primary, 232 91% 55%)); color: hsl(var(--primary-foreground, 0 0% 100%)); }"
-    },
-    {
-      "name": "Outline Pill",
-      "kind": "button",
-      "refersTo": "button-outline",
-      "description": "Secondary action beside a primary pill.",
-      "html": "<a class=\"ds-btn ds-btn-outline\" href=\"#\">See the paintings</a>",
-      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 999px; font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 600; text-decoration: none; border: 0; cursor: pointer; transition: background-color 250ms, color 250ms, border-color 250ms, transform 380ms cubic-bezier(0.3, 2.2, 0.6, 1); } .ds-btn:active { transform: scale(0.94, 0.9); transition-duration: 250ms, 250ms, 250ms, 90ms; } .ds-btn:focus-visible { outline: 2px solid hsl(var(--ring, 232 91% 55%)); outline-offset: 3px; } .ds-btn-outline { background: transparent; color: hsl(var(--foreground, 26 28% 9%)); border: 1px solid hsl(var(--input, 30 8% 56%) / 0.7); } .ds-btn-outline:hover { border-color: hsl(var(--foreground, 26 28% 9%)); background: hsl(var(--secondary, 35 32% 90%)); }"
-    },
-    {
-      "name": "Drawn Ink Link",
-      "kind": "custom",
-      "refersTo": "link",
-      "description": "Cobalt link with a faint hand-drawn scribble underneath that dims on hover.",
-      "html": "<a class=\"ds-ink-link\" href=\"#\">View the easel</a>",
-      "css": ".ds-ink-link { font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 500; color: hsl(var(--primary, 232 91% 55%)); text-decoration: none; padding-bottom: 5px; background: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 6' preserveAspectRatio='none'%3E%3Cpath d='M1.5 3.8C14 2 30 1.8 58.5 3.2' fill='none' stroke='%232440F5' stroke-opacity='.55' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E\") left 100% / 100% 6px no-repeat; transition: opacity 250ms; } .ds-ink-link:hover { opacity: 0.8; } .ds-ink-link:focus-visible { outline: 2px solid hsl(232 91% 55%); outline-offset: 3px; border-radius: 6px; }"
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 999px; font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 600;  text-decoration: none; border: 0; cursor: pointer; transition: background-color 250ms, color 250ms, border-color 250ms, transform 380ms cubic-bezier(0.3, 2.2, 0.6, 1); } .ds-btn:active { transform: scale(0.94, 0.9); transition-duration: 250ms, 250ms, 250ms, 90ms; } .ds-btn:focus-visible { outline: 2px solid hsl(var(--ring, 232 91% 55%)); outline-offset: 3px; } .ds-btn-primary { background: hsl(var(--foreground, 26 28% 9%)); color: hsl(var(--background, 38 48% 95.5%)); } .ds-btn-primary:hover { background: hsl(var(--primary, 232 91% 55%)); color: hsl(var(--primary-foreground, 0 0% 100%)); }"
     },
     {
       "name": "Navigation",
       "kind": "nav",
       "refersTo": "navigation",
-      "description": "Wordmark centred, links either side; the current page gets a drawn cobalt scribble.",
-      "html": "<nav class=\"ds-nav\"><a href=\"#\" class=\"ds-nav-link\" aria-current=\"page\">Work</a><a href=\"#\" class=\"ds-nav-link\">Easel</a><svg class=\"ds-mark\" viewBox=\"0 0 74 34\" aria-label=\"rohan\"><path d=\"M6.4 16.2C6.6 21 6.5 25.6 6.2 30M6.5 21.4C8 17.6 10.4 15.8 13.8 16.4M21.6 16.4C17.4 16.2 15.6 21 15.9 24.6C16.2 28.2 18.6 30.3 21.4 30C24.6 29.6 26.4 26.4 26.2 22.6C26 19 24.2 16.5 21.6 16.4M31.2 4.6C31.4 13 31.2 22 30.9 30M31.1 21.6C32.7 17.8 35.1 16.2 37.7 16.4C40.1 16.6 40.9 18.6 40.9 21.6L41 30M51.6 18.8C50.5 16.7 48.7 16 47 16.6C44.3 17.6 43.1 21 43.3 24.4C43.5 28 45.5 30.2 47.7 29.9C50.1 29.6 51.7 26.8 52.1 23.6M52.3 16.6C52.1 21 52 25.6 52.7 29.6C53 30.4 53.7 30.3 54.3 29.8M58.2 16.4C58.3 21 58.2 25.6 58.1 30M58.3 21.6C59.7 18 62 16.2 64.6 16.4C67 16.6 67.8 18.8 67.8 21.8L67.9 30\"/></svg><a href=\"#\" class=\"ds-nav-link\">About</a><a href=\"#\" class=\"ds-nav-link\">Resume</a></nav>",
-      "css": ".ds-nav { display: flex; align-items: center; justify-content: center; gap: 32px; font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 15px; } .ds-mark { height: 38px; width: auto; overflow: visible; transform: skewX(-7deg); color: hsl(var(--foreground, 26 28% 9%)); } .ds-mark path { fill: none; stroke: currentColor; stroke-width: 3.9; stroke-linecap: round; stroke-linejoin: round; } .ds-nav-link { position: relative; padding: 8px 4px; color: hsl(var(--muted-foreground, 30 7% 40%)); text-decoration: none; transition: color 200ms; } .ds-nav-link:hover, .ds-nav-link[aria-current] { color: hsl(var(--foreground, 26 28% 9%)); } .ds-nav-link[aria-current]::after { content: ''; position: absolute; left: -2px; right: -2px; bottom: -2px; height: 7px; background: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 7' preserveAspectRatio='none'%3E%3Cpath d='M1.5 4.6C14 2.4 30 2.2 58.5 3.6' fill='none' stroke='%232440F5' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E\") center / 100% 100% no-repeat; }"
+      "description": "Handwritten wordmark centred, two links either side; current and hovered links turn ink.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" class=\"ds-nav-link\" aria-current=\"page\">Work</a><a href=\"#\" class=\"ds-nav-link\">Easel</a><span class=\"ds-mark\">rohan</span><a href=\"#\" class=\"ds-nav-link\">About</a><a href=\"#\" class=\"ds-nav-link\">Resume</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: center; gap: 2.8vw; font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: clamp(0.95rem, 1.2vw, 1.4rem); } .ds-mark { font-family: 'Gambetta', ui-serif, Georgia, serif; font-style: italic; font-size: 2rem; padding: 0 1.4vw; color: hsl(var(--foreground, 26 28% 9%)); } .ds-nav-link { padding: 8px 0; color: hsl(var(--muted-foreground, 30 7% 40%)); text-decoration: none; transition: color 200ms; } .ds-nav-link:hover, .ds-nav-link[aria-current] { color: hsl(var(--foreground, 26 28% 9%)); } .ds-nav-link:focus-visible { outline: 2px solid hsl(var(--ring, 232 91% 55%)); outline-offset: 3px; border-radius: 6px; }"
     },
     {
-      "name": "Outlined Chip",
-      "kind": "chip",
-      "refersTo": "chip",
-      "description": "Tools list pills; outlined only, never filled.",
-      "html": "<ul class=\"ds-chips\"><li class=\"ds-chip\">Docker</li><li class=\"ds-chip\">Node.js</li><li class=\"ds-chip\">AWS (EC2, S3)</li></ul>",
-      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; } .ds-chip { font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 14px; padding: 6px 16px; border-radius: 999px; border: 1px solid hsl(var(--input, 30 8% 56%) / 0.6); color: hsl(var(--foreground, 26 28% 9%)); }"
-    },
-    {
-      "name": "Dashed Sheet",
+      "name": "Work Card",
       "kind": "card",
-      "refersTo": "sheet-card",
-      "description": "The in-flow card: paper-card fill, dashed pencil hairline, flat.",
-      "html": "<section class=\"ds-sheet\"><h3 class=\"ds-sheet-title\">Claim your card</h3><p class=\"ds-sheet-body\">A little keepsake for stopping by.</p></section>",
-      "css": ".ds-sheet { border-radius: 20px; border: 1px dashed hsl(var(--input, 30 8% 56%) / 0.55); background: hsl(var(--card, 40 52% 98.5%)); padding: 40px; } .ds-sheet-title { margin: 0; font-family: 'Gambetta', ui-serif, Georgia, serif; font-weight: 400; font-size: 41px; line-height: 1.05; letter-spacing: -0.015em; color: hsl(var(--foreground, 26 28% 9%)); } .ds-sheet-body { margin: 12px 0 0; font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 16px; color: hsl(var(--muted-foreground, 30 7% 40%)); }"
+      "refersTo": "work-card-photo",
+      "description": "Sharp-cornered photo in a wide (878/448) or tall (878/660) frame; serif caption left, grotesk meta right.",
+      "html": "<a class=\"ds-wc\" href=\"#\"><div class=\"ds-wc-photo\"><span class=\"ds-wc-pill\">View project <svg viewBox=\"0 0 20 10\" width=\"16\" height=\"10\"><path d=\"M1.5 5.4C6 4.6 11.4 5.2 17.6 5M13.6 1.6L17.8 5L13.4 8.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></div><div class=\"ds-wc-text\"><h3 class=\"ds-wc-cap\">Safety alerts from cameras a factory already has</h3><p class=\"ds-wc-meta\">AEGIS &middot; Backend 2025</p></div></a>",
+      "css": ".ds-wc { display: block; max-width: 560px; text-decoration: none; color: hsl(var(--foreground, 26 28% 9%)); } .ds-wc-photo { position: relative; overflow: hidden; aspect-ratio: 878 / 448; border-radius: 6px; background: linear-gradient(135deg, hsl(35 32% 86%), hsl(30 20% 70%)); transition: transform 1100ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-wc:hover .ds-wc-photo { transform: scale(1.01); } .ds-wc-pill { position: absolute; right: 14px; top: 14px; display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border-radius: 999px; background: hsl(24 36% 12%); color: hsl(40 42% 94%); font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 13px; font-weight: 600; } .ds-wc-text { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 32px; margin-top: 16px; } .ds-wc-cap { margin: 0; font-family: 'Gambetta', ui-serif, Georgia, serif; font-weight: 400; font-size: 1.35rem; line-height: 1.3; letter-spacing: -0.01em; max-width: 22em; } .ds-wc-meta { margin: 0; flex-shrink: 0; font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 0.95rem; letter-spacing: 0.01em; color: hsl(var(--muted-foreground, 30 7% 40%)); } .ds-wc:focus-visible { outline: 2px solid hsl(var(--ring, 232 91% 55%)); outline-offset: 6px; border-radius: 6px; }"
     },
     {
-      "name": "Sketch Window",
+      "name": "Paintings Strip",
       "kind": "custom",
-      "refersTo": "sketch-window",
-      "description": "Paper window that floats on project photos with a hand-drawn flow of the system; always light paper.",
-      "html": "<div class=\"ds-sw\"><div class=\"ds-sw-bar\"><svg viewBox=\"0 0 36 10\" width=\"36\" height=\"10\"><path class=\"ds-ink\" d=\"M5 5m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M18 5m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M31 5m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\"/></svg><span class=\"ds-sw-name\">aegis.sketch</span></div><div class=\"ds-sw-flow\"><span class=\"ds-sw-step ds-first\">Cameras</span><svg viewBox=\"0 0 20 10\" width=\"20\" height=\"10\"><path class=\"ds-ink\" d=\"M1.5 5.4C6 4.6 11.4 5.2 17.6 5M13.6 1.6L17.8 5L13.4 8.4\"/></svg><span class=\"ds-sw-step ds-tilt\">Checks</span><svg viewBox=\"0 0 20 10\" width=\"20\" height=\"10\"><path class=\"ds-ink\" d=\"M1.5 5.4C6 4.6 11.4 5.2 17.6 5M13.6 1.6L17.8 5L13.4 8.4\"/></svg><span class=\"ds-sw-step\">Events</span></div></div>",
-      "css": ".ds-sw { display: inline-block; border-radius: 14px; background: hsl(40 45% 98%); color: hsl(26 28% 9%); padding: 9px 13px 14px; box-shadow: 0 1px 2px hsl(26 30% 10% / 0.12), 0 24px 48px -20px hsl(26 40% 8% / 0.55); transform: rotate(-2deg); transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-sw:hover { transform: translateY(-4px) rotate(0deg); } .ds-sw-bar { display: flex; align-items: center; gap: 10px; padding-bottom: 9px; border-bottom: 1px dashed hsl(30 10% 70%); } .ds-sw-name { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: hsl(30 8% 38%); } .ds-sw-flow { display: flex; align-items: center; gap: 4px; margin-top: 12px; } .ds-sw-step { font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 13px; font-weight: 600; padding: 5px 9px; border: 1.75px solid hsl(26 28% 9%); border-radius: 9px 11px 8px 12px; transform: rotate(-1.2deg); background: hsl(40 45% 98%); } .ds-tilt { transform: rotate(1.2deg); } .ds-first { background: hsl(44 96% 68% / 0.55); } .ds-ink { fill: none; stroke: hsl(26 28% 9%); stroke-width: 2.25px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }"
+      "refersTo": "painting-tile",
+      "description": "Heading with a View all link, then paintings at natural aspect with 3px corners in a sideways scroller.",
+      "html": "<section class=\"ds-strip\"><div class=\"ds-strip-head\"><h2 class=\"ds-strip-title\">Paintings and other things I make in my <span>free time.</span></h2><a class=\"ds-strip-all\" href=\"#\">View all</a></div><ul class=\"ds-strip-row\"><li class=\"ds-tile\" style=\"aspect-ratio:3/4;background:hsl(9 70% 60%)\"></li><li class=\"ds-tile\" style=\"aspect-ratio:4/3;background:hsl(208 50% 55%)\"></li><li class=\"ds-tile\" style=\"aspect-ratio:1/1;background:hsl(44 80% 70%)\"></li></ul></section>",
+      "css": ".ds-strip-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 32px; } .ds-strip-title { margin: 0; max-width: 17em; font-family: 'Gambetta', ui-serif, Georgia, serif; font-weight: 400; font-size: 1.9rem; line-height: 1.22; letter-spacing: -0.02em; color: hsl(var(--muted-foreground, 30 7% 40%)); } .ds-strip-title span { color: hsl(var(--foreground, 26 28% 9%)); } .ds-strip-all { font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 1rem; padding-bottom: 0.4em; color: hsl(var(--muted-foreground, 30 7% 40%)); text-decoration: none; transition: color 250ms; } .ds-strip-all:hover { color: hsl(var(--foreground, 26 28% 9%)); } .ds-strip-row { display: flex; gap: 8px; list-style: none; margin: 24px 0 0; padding: 0; overflow-x: auto; } .ds-tile { flex: none; height: 200px; border-radius: 3px; transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-tile:hover { transform: scale(1.03); }"
     },
     {
-      "name": "Text Field",
-      "kind": "input",
-      "refersTo": "input-field",
-      "description": "The visitor-card name field: paper fill, pencil stroke, cobalt focus ring.",
-      "html": "<label class=\"ds-label\">Good Name<input class=\"ds-input\" placeholder=\"Your name\"></label>",
-      "css": ".ds-label { display: block; font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 500; color: hsl(var(--foreground, 26 28% 9%)); } .ds-input { display: block; width: 100%; margin-top: 6px; height: 44px; padding: 0 12px; font: 16px 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; color: hsl(var(--foreground, 26 28% 9%)); background: hsl(var(--background, 38 48% 95.5%)); border: 1px solid hsl(var(--input, 30 8% 56%)); border-radius: 12px; } .ds-input::placeholder { color: hsl(var(--muted-foreground, 30 7% 40%)); } .ds-input:focus-visible { outline: 2px solid hsl(var(--ring, 232 91% 55%)); outline-offset: 3px; } .ds-input[aria-invalid='true'] { border-color: hsl(var(--destructive, 0 72% 42%)); }"
+      "name": "Cursor",
+      "kind": "custom",
+      "refersTo": "cursor-label",
+      "description": "Round ink dot that swells to a ring over links and becomes a labelled pill over cards (mouse and trackpad only).",
+      "html": "<div class=\"ds-cursors\"><span class=\"ds-cur\"></span><span class=\"ds-cur ds-cur-link\"></span><span class=\"ds-cur ds-cur-label\">View project <svg viewBox=\"0 0 20 10\" width=\"16\" height=\"10\"><path d=\"M1.5 5.4C6 4.6 11.4 5.2 17.6 5M13.6 1.6L17.8 5L13.4 8.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></div>",
+      "css": ".ds-cursors { display: flex; align-items: center; gap: 28px; } .ds-cur { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 14px; height: 14px; border-radius: 999px; background: hsl(var(--foreground, 26 28% 9%)); color: hsl(var(--background, 38 48% 95.5%)); font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 0.8rem; font-weight: 600; white-space: nowrap; transition: width 320ms cubic-bezier(0.16, 1, 0.3, 1), height 320ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-cur-link { width: 42px; height: 42px; background: hsl(26 28% 9% / 0.14); box-shadow: inset 0 0 0 1.5px hsl(26 28% 9%); } .ds-cur-label { width: auto; height: 40px; padding: 0 17px; }"
+    },
+    {
+      "name": "About Row",
+      "kind": "custom",
+      "refersTo": "about-row",
+      "description": "Hairline-split disclosure row: org, role, dates, and a plus that turns to a cross on open.",
+      "html": "<details class=\"ds-xp\"><summary><span><span class=\"ds-xp-org\">TechCrafter</span><span class=\"ds-xp-role\">Software Engineer</span></span><span class=\"ds-xp-when\">2024 to now</span><span class=\"ds-xp-plus\"></span></summary><p class=\"ds-xp-body\">Backend services, APIs and AWS infrastructure for worker-safety ML projects.</p></details>",
+      "css": ".ds-xp { border-bottom: 1px solid hsl(var(--border, 33 22% 83%)); font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; color: hsl(var(--foreground, 26 28% 9%)); } .ds-xp summary { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 16px 32px; padding: 24px 0; cursor: pointer; list-style: none; } .ds-xp summary::-webkit-details-marker { display: none; } .ds-xp-org { display: block; font-size: 1.1rem; font-weight: 600; } .ds-xp-role, .ds-xp-when { display: block; margin-top: 6px; color: hsl(var(--muted-foreground, 30 7% 40%)); } .ds-xp-when { margin-top: 2px; white-space: nowrap; } .ds-xp-plus { position: relative; width: 18px; height: 18px; margin-top: 5px; transition: transform 450ms cubic-bezier(0.3, 2.2, 0.6, 1); } .ds-xp-plus::before, .ds-xp-plus::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: currentColor; } .ds-xp-plus::after { transform: rotate(90deg); } .ds-xp summary:hover .ds-xp-plus { transform: rotate(90deg); } .ds-xp[open] .ds-xp-plus { transform: rotate(135deg); } .ds-xp-body { margin: 0; padding: 0 48px 24px 0; color: hsl(var(--muted-foreground, 30 7% 40%)); line-height: 1.8; } .ds-xp summary:focus-visible { outline: 2px solid hsl(var(--ring, 232 91% 55%)); outline-offset: 3px; border-radius: 6px; }"
+    },
+    {
+      "name": "Drawn Ink Link",
+      "kind": "custom",
+      "refersTo": "link",
+      "description": "Cobalt link with a faint drawn underline (the project page back link).",
+      "html": "<a class=\"ds-ink-link\" href=\"#\">All work</a>",
+      "css": ".ds-ink-link { font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 500; color: hsl(var(--primary, 232 91% 55%)); text-decoration: none; padding-bottom: 5px; background: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 6' preserveAspectRatio='none'%3E%3Cpath d='M1.5 3.8C14 2 30 1.8 58.5 3.2' fill='none' stroke='%232440F5' stroke-opacity='.55' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E\") left 100% / 100% 6px no-repeat; transition: opacity 250ms; } .ds-ink-link:hover { opacity: 0.8; } .ds-ink-link:focus-visible { outline: 2px solid hsl(232 91% 55%); outline-offset: 3px; border-radius: 6px; }"
     },
     {
       "name": "Footer Tag on Espresso",
@@ -573,70 +401,78 @@
   ],
   "narrative": {
     "northStar": "The Sketchbook That Ships",
-    "overview": "The site reads like Rohan's own drawing pad. A warm paper ground carries espresso ink; the greeting is set in a soft serif and ringed by small hand-drawn doodles (stars, servers, plants, a cat, a guy with a laptop on a horizon line), and the work arrives as big rounded photographs with a little paper window pinned to each, holding a drawn sketch of the system. Everything that is drawn shares one round ink line, so a doodle, a nav icon and an arrow inside a project diagram look like they came from the same pen.\n\nDensity is low and the pace is generous: large serif statements, short paragraphs of grotesk, wide gaps between sections. Colour is restrained everywhere except inside the drawings, where four soft fills (sky, leaf, tomato, butter) wash in slightly off the line like a quick brush pass. Cobalt is the only accent and it only means \"you can act here\": links, focus, the current page. The footer is a curved espresso field that closes every page with a large serif invitation and pills you can pick up and throw.\n\nThe world explicitly replaces the earlier candidate-record look (cobalt band, hairline panels, stage rail) and the older black bento with pixel fonts; none of those devices return.",
+    "overview": "The site reads like Rohan's own drawing pad laid out as a studio portfolio. A warm paper ground carries espresso ink. The greeting sits in a soft serif inside a scatter of the owner's own Procreate doodles (hearts, sparkles, loops, a cloud, a plane), with his hand-drawn horizon of a cat and a guy at a laptop beneath it. The wordmark and the About portrait are his drawings too. Every drawing is a transparent PNG export, never a coded shape, so the hand in them is real rather than imitated.\n\nThe layout follows a quiet gallery logic: wide side margins, a two-column masonry of photographs with sharp 6px corners, captions left and meta right, a strip of paintings at their natural proportions, and an About page that is one narrow centred column. Density is low and type is large; colour is restrained to paper, ink, warm gray and one cobalt accent for links and focus. The page closes on a curved espresso footer with a serif invitation and tags you can pick up and throw. A round custom cursor (mouse and trackpad only) is the one constant companion: it swells over links and becomes a \"View project\" pill over cards.\n\nThe site is light only. It replaces the earlier candidate-record look (cobalt band, hairline panels, stage rail), the black bento with pixel fonts, and the previous coded-SVG sketchbook (rounded 22px photos, sketch windows pinned to photos, the How I build section, the floating call to action and the dark theme); none of those return.",
     "keyCharacteristics": [
-      "Warm paper ground, espresso ink; the dark theme inverts to an espresso ground with paper ink.",
-      "One round ink line for every drawn thing; four soft doodle fills live only inside drawings.",
-      "Gambetta speaks; Hanken Grotesk works; JetBrains Mono only stamps dates, meta and sketch filenames.",
-      "Photographs are large, rounded and warm-graded; a paper sketch window floats on them.",
-      "Controls are pills that squash when pressed.",
-      "Cobalt is the single accent for links, focus and the active nav state."
+      "Warm paper ground, espresso ink, light only.",
+      "The owner's own drawings, as transparent PNGs, for every doodle, the wordmark, the horizon and the portrait.",
+      "Gambetta speaks; Hanken Grotesk works; JetBrains Mono only stamps the footer meta and the stamp ring.",
+      "Photographs are sharp-cornered (6px), paintings sharper (3px); pills are only for buttons, tags and the cursor label.",
+      "Wide 5.4vw side margins and a two-column wide/tall masonry.",
+      "Cobalt is the single accent for links, focus and selection."
     ],
     "rules": [
       {
         "name": "The One Accent Rule",
-        "body": "Cobalt means \"act here\" and nothing else: links, focus, selection, the current page. It never fills a section, a card, or a decorative shape.",
+        "body": "Cobalt means \"act here\" and nothing else: links, focus, selection. It never fills a section, a card, or a decorative shape.",
         "section": "colors"
       },
       {
-        "name": "The Fills Stay Inside The Lines Rule",
-        "body": "Sky, leaf, tomato and butter appear only inside drawn things (doodles, the stamp, sketch steps, diagram key nodes). They are never text colours, button fills, or section backgrounds.",
+        "name": "The Drawings Bring Their Own Colour Rule",
+        "body": "Colour beyond paper, ink and cobalt comes from the owner's Procreate exports and paintings. Interface chrome does not add new hues to compete with them; butter is the only interface fill and it stays a small accent inside a drawn shape.",
         "section": "colors"
       },
       {
         "name": "The Warm Grade Rule",
-        "body": "Every project photograph gets a warm multiply grade (hsl(32 70% 52% / 0.14) in light; a flat hsl(24 40% 6% / 0.28) wash in dark) so stock photos sit inside the paper palette.",
+        "body": "The project page cover gets a warm multiply wash (hsl(32 70% 52% / 0.14)) so photographs sit inside the paper palette.",
         "section": "colors"
       },
       {
         "name": "The Two-Ink Headline Rule",
-        "body": "Big serif statements are split in two tones: the lead phrase in ink, the rest in warm gray (or the reverse, with the ink phrase in italic). Hierarchy happens inside the headline instead of through extra labels or size jumps.",
+        "body": "Serif statements split into ink and warm gray: the greeting's first line in ink, the rest gray; the strip heading gray with its last words in ink. Hierarchy happens inside the line instead of through extra labels.",
         "section": "typography"
       },
       {
         "name": "The Italic Turn Rule",
-        "body": "Italic Gambetta marks the turned phrase or the current thing: the emphasised half of a headline, the active link in the phone menu, a hovered 404 row. It is never used for body text.",
+        "body": "Italic Gambetta marks the turned phrase or the current thing: the second line of the footer closer, the active link in the phone menu. It is never used for body text.",
         "section": "typography"
       },
       {
         "name": "The Mono Is A Stamp Rule",
-        "body": "JetBrains Mono is for dates, meta and sketch filenames only. It never sets a headline, a button, or a label above a headline.",
+        "body": "JetBrains Mono is for the footer meta and the stamp only. It never sets a headline, a button, card meta, or a label above a headline.",
         "section": "typography"
       },
       {
-        "name": "The Only Floaters Cast Shadows Rule",
-        "body": "A surface gets a shadow only if it sits on top of something else (a photo, the scrolling page, a backdrop). Cards in the flow are flat with a dashed hairline.",
+        "name": "The Flat Page Rule",
+        "body": "No surface on the page gets a box shadow. If something must read as above, it moves (pop, rock, scale) rather than lifts.",
         "section": "elevation"
       },
       {
-        "name": "The One Line Rule",
-        "body": "Every drawn thing uses the same ink line: round caps, round joins, 2.25px, non-scaling, in doodle-ink (which flips to paper in dark). Doodles, drawn nav icons, arrows and underlines all inherit it; nothing is drawn with a thinner, thicker or square-capped line.",
+        "name": "The Six Pixel Rule",
+        "body": "Containers, photographs and sheets use 6px corners or less. A pill is a control, never a card.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Owner's Hand Rule",
+        "body": "Every drawing on the site (doodles, wordmark, horizon, portrait, and any new illustration) is the owner's own Procreate export saved as a transparent PNG. Do not redraw them as SVG, trace them, or fill gaps with generated or stock illustration.",
         "section": "shapes"
       }
     ],
     "dos": [
-      "Do draw every new illustration, icon or arrow with the shared ink line (2.25px, round caps and joins, non-scaling, doodle-ink).",
-      "Do keep doodle fills inside drawings and set them slightly off the line, like a brush pass.",
+      "Do use the owner's own Procreate exports (transparent PNG in `src/assets/doodles/`) for any doodle, mark or illustration.",
+      "Do keep side margins at 5.4vw and lay work out as the two-column wide (878/448) and tall (878/660) masonry.",
+      "Do keep containers and photographs at 6px corners or less (3px for paintings).",
       "Do set statements in Gambetta at 400 and split them into ink and warm gray, with italic for the turned phrase.",
-      "Do make every control a pill that squashes on press and springs back.",
-      "Do define any new colour for both `:root` and `.dark` and check AA contrast in both.",
+      "Do give clickable regions a `data-cursor` label when the cursor should name the action.",
       "Do gate hover effects to `(hover: hover)` and give every new animation a reduced-motion path."
     ],
     "donts": [
-      "Don't use cobalt for anything but links, focus, selection and the current page.",
-      "Don't use JetBrains Mono for headlines, buttons, or labels set above headlines.",
-      "Don't set page type in Instrument Sans; it exists for the visitor-card canvas only.",
-      "Don't add shadows to cards in the flow, and never use hard-offset shadows.",
+      "Don't add a dark theme, a theme toggle, or any `.dark` token; the site is light only.",
+      "Don't use cobalt for anything but links, focus and selection.",
+      "Don't round cards or photos past 6px, or use a pill shape for anything that is not a button, tag or the cursor label.",
+      "Don't add box shadows to anything in the page flow, and never use hard-offset shadows.",
+      "Don't draw doodles or illustrations as coded SVG, and don't pin sketch windows or other overlays onto photographs.",
+      "Don't use JetBrains Mono for headlines, buttons, card meta, or labels above headlines.",
+      "Don't bring back the floating call to action, back-to-top, the Claim Yours card, or the How I build section.",
       "Don't bring back the candidate-record devices (cobalt band, hairline panels, stage rail) or the black bento and pixel fonts.",
       "Don't use emojis or em dashes anywhere (owner rule)."
     ]
