@@ -2,6 +2,7 @@
 import Footer from '@/components/Footer.astro'
 import Head from '@/components/Head.astro'
 import BackToTop from '@/components/BackToTop.astro'
+import Cursor from '@/components/Cursor.astro'
 import FloatingCta from '@/components/FloatingCta.astro'
 import Header from '@/components/Header.astro'
 import { SITE } from '@/consts'
@@ -51,6 +52,7 @@ const { title, description, image, imageAlt, jsonLd, bare = false } = Astro.prop
     </div>
     {!bare && <BackToTop />}
     {!bare && <FloatingCta />}
+    {!bare && <Cursor />}
     <script>
       // Scroll reveal for [data-rise] blocks. Content stays visible without JS or with reduced motion.
       function initRise() {

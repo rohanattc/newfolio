@@ -39,6 +39,12 @@
         "value": "gambetta",
         "createdAt": "2026-12-05T17:08:27.670Z",
         "reason": "user picked Gambetta from a side-by-side comparison"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "instrument sans",
+        "createdAt": "2026-12-05T17:08:56.913Z",
+        "reason": "kept only for the visitor-card canvas engine, which the approved plan left untouched"
       }
     ]
   }

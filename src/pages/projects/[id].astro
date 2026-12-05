@@ -1,6 +1,5 @@
 ---
 import Container from '@/components/Container.astro'
-import SketchWindow from '@/components/SketchWindow.astro'
 import TableOfContents from '@/components/TableOfContents.astro'
 import Layout from '@/layouts/Layout.astro'
 import { Image } from 'astro:assets'
@@ -94,7 +93,6 @@ const others = [prev, next].filter(
               class="cover-img"
             />
             <span class="cover-grade" aria-hidden="true" />
-            <SketchWindow id={entry.id} class="cover-window" />
           </div>
           {credit && <figcaption class="mt-2 text-right text-xs text-muted-foreground">{credit}</figcaption>}
         </figure>
@@ -119,7 +117,7 @@ const others = [prev, next].filter(
         {
           others.map((o) => (
             <li>
-              <a href={`/projects/${o.id}`} class="next-card group block no-underline">
+              <a href={`/projects/${o.id}`} class="next-card group block no-underline" data-cursor="View project">
                 <div class="next-photo">
                   {o.data.image && (
                     <Image
@@ -172,19 +170,6 @@ const others = [prev, next].filter(
   :global(.dark) .cover-grade {
     background: hsl(24 40% 6% / 0.28);
     mix-blend-mode: normal;
-  }
-  .cover :global(.cover-window) {
-    position: absolute;
-    left: 4%;
-    bottom: 7%;
-    max-width: 92%;
-    transform: rotate(-1.5deg);
-    transform-origin: left bottom;
-  }
-  @media (min-width: 768px) {
-    .cover :global(.cover-window) {
-      zoom: 1.3;
-    }
   }
   .next-photo {
     overflow: hidden;

@@ -56,7 +56,7 @@ export const NAV_LINKS: Link[] = [...NAV_LEFT, ...NAV_RIGHT]
 // Hero greeting (the owner picked this line).
 export const HERO = {
   hello: "Hello! I'm Rohan,",
-  line: "I build backends that stay calm under load, and paint when I'm off the clock.",
+  line: 'I build backends that stay calm under load.',
 } as const
 
 export const SOCIAL_LINKS: Link[] = [
@@ -65,10 +65,3 @@ export const SOCIAL_LINKS: Link[] = [
   { href: 'mailto:rohanwith1011@gmail.com', label: 'Email' },
 ]
 
-// Visitor card counter (abacus.jasoncameron.dev). Hit once per browser; the name is never sent.
-export const CARD = {
-  counterUrl: 'https://abacus.jasoncameron.dev',
-  counterNamespace: 'rohandev-vercel-app',
-  counterKey: 'cards',
-  counterTimeoutMs: 10000,
-} as const

@@ -1,5 +1,4 @@
 ---
-import ClaimCard from '@/components/ClaimCard.astro'
 import Container from '@/components/Container.astro'
 import Wordmark from '@/components/Wordmark.astro'
 import Doodle from '@/components/Doodle.astro'
@@ -40,7 +39,7 @@ const personLd = {
         {
           works.map((work, i) => (
             <li data-rise style={`--rise-delay:${(i % 2) * 90}ms`}>
-              <WorkCard work={work} eager={i < 2} sketch={i < 2} />
+              <WorkCard work={work} eager={i < 2} />
               {i === 0 && (
                 <div class="work-intro">
                   <span class="work-intro-mark" aria-hidden="true">
@@ -98,13 +97,6 @@ const personLd = {
     </Container>
   </section>
 
-  <section class="mt-28 sm:mt-36" aria-label="Visitor card">
-    <Container>
-      <div data-rise>
-        <ClaimCard />
-      </div>
-    </Container>
-  </section>
 </Layout>
 
 <style>

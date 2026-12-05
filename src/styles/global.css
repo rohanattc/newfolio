@@ -27,15 +27,6 @@
   font-display: swap;
 }
 
-/* Only the visitor card's canvas still draws with this face. */
-@font-face {
-  font-family: 'Instrument Sans';
-  src: url('/fonts/Instrument-Sans-Variable.woff2') format('woff2');
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 @font-face {
   font-family: 'Hanken Grotesk';
   src: url('/fonts/Hanken-Grotesk-Variable.woff2') format('woff2');
