@@ -124,6 +124,23 @@ const linkClass = (active: boolean) => [
   .head-row {
     height: clamp(5rem, 6.4vw, 8rem);
   }
+  /* As the page scrolls away from the top, the bar shrinks and fades (like Belle's). */
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .head-row {
+        transform-origin: 50% 0%;
+        animation: head-shrink linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 180px;
+      }
+    }
+  }
+  @keyframes head-shrink {
+    to {
+      transform: translateY(-6px) scale(0.86);
+      opacity: 0.15;
+    }
+  }
   .nav-list {
     gap: 2.8vw;
   }

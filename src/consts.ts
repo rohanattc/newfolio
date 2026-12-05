@@ -40,7 +40,12 @@ export const INTERVIEW_MAILTO = `mailto:${SITE.EMAIL}?subject=${encodeURICompone
   "Hi Rohan,\n\nI came across your portfolio and would like to set up an interview.\n\nRole:\nCompany:\nTimes that work:\n\nThanks,",
 )}`
 
-export const MAILTO = `mailto:${SITE.EMAIL}?subject=${encodeURIComponent('Hello from your site')}`
+// "Let's chat" and "Send a Message" open a pre-filled email to the owner.
+export const MAILTO = `mailto:${SITE.EMAIL}?subject=${encodeURIComponent(
+  'Hello Rohan',
+)}&body=${encodeURIComponent(
+  "Hi Rohan,\n\nI came across your portfolio and wanted to say hello.\n\nI'm reaching out about:\n\nName:\nCompany or project:\nBest way to reach me:\n\nThanks!",
+)}`
 
 // Header: two links each side of the wordmark. Resume is external.
 export const NAV_LEFT: Link[] = [
