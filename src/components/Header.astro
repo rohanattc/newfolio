@@ -209,7 +209,7 @@ const linkClass = (active: boolean) => [
       display: none;
     }
   }
-  .menu-sheet:not([hidden]) {
+  .menu-sheet:not([hidden]):not([data-closing]) {
     animation: sheet-in 460ms var(--ease-out-expo) both;
   }
   @keyframes sheet-in {
@@ -237,7 +237,27 @@ const linkClass = (active: boolean) => [
   .menu-link[aria-current='page'] {
     color: hsl(var(--foreground));
   }
-  .menu-sheet:not([hidden]) li {
+  .menu-sheet[data-closing] {
+    animation: sheet-out 380ms var(--ease-reveal) both;
+  }
+  @keyframes sheet-out {
+    from {
+      clip-path: inset(0 0 -3.5rem 0);
+    }
+    to {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+  .menu-sheet[data-closing] li {
+    animation: link-out 240ms var(--ease-reveal) both;
+  }
+  @keyframes link-out {
+    to {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+  .menu-sheet:not([hidden]):not([data-closing]) li {
     animation: link-in 520ms var(--ease-out-expo) calc(80ms + var(--n) * 50ms) both;
   }
   @keyframes link-in {
@@ -267,12 +287,29 @@ const linkClass = (active: boolean) => [
     sheet: document.querySelector<HTMLElement>('[data-menu-sheet]'),
   })
 
+  let closeTimer = 0
   function setOpen(next: boolean) {
     const { toggle, sheet } = els()
     if (!toggle || !sheet) return
-    sheet.hidden = !next
     toggle.setAttribute('aria-expanded', String(next))
     toggle.setAttribute('aria-label', next ? 'Close menu' : 'Open menu')
+    window.clearTimeout(closeTimer)
+    if (next) {
+      sheet.removeAttribute('data-closing')
+      sheet.hidden = false
+      return
+    }
+    if (sheet.hidden) return
+    // Fold back up the way it came down, then hide.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      sheet.hidden = true
+      return
+    }
+    sheet.setAttribute('data-closing', '')
+    closeTimer = window.setTimeout(() => {
+      sheet.hidden = true
+      sheet.removeAttribute('data-closing')
+    }, 380)
   }
 
   function initMenu() {
