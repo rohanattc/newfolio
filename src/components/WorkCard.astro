@@ -35,10 +35,6 @@ const meta = [work.role, when].filter(Boolean).join(' ')
         <div class="wc-img bg-secondary" />
       )
     }
-    <span class="wc-pill" aria-hidden="true">
-      View project
-      <svg viewBox="0 0 20 10" class="h-2.5 w-4"><path d="M1.5 5.4C6 4.6 11.4 5.2 17.6 5M13.6 1.6L17.8 5L13.4 8.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-    </span>
   </div>
   <div class="wc-text">
     <h3 class="serif wc-caption">{work.caption ?? work.name}</h3>
@@ -97,33 +93,10 @@ const meta = [work.role, when].filter(Boolean).join(' ')
       font-size: 1.15rem;
     }
   }
-  .wc-pill {
-    position: absolute;
-    right: 0.9rem;
-    top: 0.9rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.55rem 0.95rem;
-    border-radius: 999px;
-    background: hsl(var(--espresso));
-    color: hsl(var(--espresso-foreground));
-    font-size: 0.8rem;
-    font-weight: 600;
-    white-space: nowrap;
-    pointer-events: none;
-  }
-  /* With a mouse the round cursor carries the label; touch keeps the pill in the corner. */
   @media (hover: hover) and (pointer: fine) {
-    .wc-pill {
-      display: none;
-    }
     .work-card:hover :global(.wc-img) {
       transform: scale(1.04);
     }
-  }
-  .work-card:focus-visible .wc-pill {
-    display: inline-flex;
   }
   .work-card:focus-visible {
     outline-offset: 6px;
