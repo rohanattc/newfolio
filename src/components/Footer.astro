@@ -1,7 +1,7 @@
 ---
 import Container from '@/components/Container.astro'
 import Wordmark from '@/components/Wordmark.astro'
-import { MAILTO, NAV_LINKS, PROFILE, SITE, SOCIAL_LINKS } from '@/consts'
+import { MAILTO, NAV_LINKS, SOCIAL_LINKS } from '@/consts'
 
 // Tags that float around the closing line; they can be picked up and thrown.
 const TAGS = [
@@ -35,11 +35,13 @@ const external = (href: string) => href.startsWith('http')
         }
       </div>
 
-      <p class="mx-auto mt-6 max-w-md text-[1.05rem] leading-relaxed text-espresso-mute">
-        I like problems with a few moving parts. Write to me at
-        <a class="foot-link" href={MAILTO}>{SITE.EMAIL}</a>, or open my
-        <a class="foot-link" href={PROFILE.resume} target="_blank" rel="noopener">resume</a>.
-      </p>
+      <div class="mx-auto mt-6 flex max-w-md flex-col gap-5 text-[1.05rem] leading-relaxed text-espresso-mute">
+        <p>Nothing great is ever built alone, so why not make the next big thing together?</p>
+        <p>
+          Feel free to reach out to me personally via
+          <a class="foot-link" href={MAILTO}>sending a message</a> to say hello.
+        </p>
+      </div>
     </div>
 
     <div class="grid gap-10 border-t border-espresso-foreground/10 py-10 sm:grid-cols-[1.4fr_1fr_1fr_auto] sm:gap-8">
@@ -97,7 +99,7 @@ const external = (href: string) => href.startsWith('http')
         </svg>
       </div>
     </div>
-    <div class="pb-[max(6rem,calc(env(safe-area-inset-bottom)+5rem))] sm:pb-8"></div>
+    <div class="pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-8"></div>
   </Container>
 </footer>
 

@@ -191,30 +191,49 @@ const SPOTS: [string, number, number, number, number][] = [
       width: 50cqw;
     }
   }
-  /* Phones: the scattered doodles step aside, like on Belle's site */
+  /* Phones, as on Belle's site: the scattered doodles step aside; the greeting, a wide
+     pill with the status under it, then the horizon close below, nearly edge to edge. */
   @media (max-width: 639px) {
+    .hero {
+      padding: clamp(4.5rem, 15svh, 8rem) 0 clamp(3.5rem, 10vw, 5rem);
+    }
     .dd {
       display: none;
     }
     .hero-box {
-      width: 92vw;
+      width: 100%;
       aspect-ratio: auto;
-      min-height: calc(82svh - 5rem);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding-bottom: 30vw;
+      container-type: normal;
     }
     .hero-copy {
       position: static;
       transform: none;
-      width: 100%;
+      width: 88vw;
+      margin: 0 auto;
     }
     .hero-title {
-      font-size: clamp(1.9rem, 8.6vw, 2.4rem);
+      font-size: clamp(1.8rem, 7.9vw, 2.3rem);
     }
     .hero-cta {
-      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.1rem;
+      margin-top: 2.4rem;
+      font-size: 0.95rem;
+    }
+    .hero-cta .btn {
+      min-width: 11rem;
+    }
+    .hero-cta p {
+      text-align: center;
+    }
+    .horizon {
+      position: relative;
+      left: auto;
+      right: auto;
+      width: 93vw;
+      margin: clamp(3.5rem, 16vw, 5rem) auto 0;
     }
   }
 </style>

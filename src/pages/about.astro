@@ -180,7 +180,7 @@ const school = rows.filter((r) => r.kind === 'education')
     width: 1.15rem;
     height: 1.15rem;
     margin-top: 0.3rem;
-    transition: transform 450ms var(--ease-spring-out);
+    transition: transform 450ms var(--ease-out-expo);
   }
   .xp-plus::before,
   .xp-plus::after {
@@ -196,8 +196,9 @@ const school = rows.filter((r) => r.kind === 'education')
   .xp-plus::after {
     transform: translate(-50%, -50%) rotate(90deg);
   }
+  /* Open: a proper cross */
   .xp[open] .xp-plus {
-    transform: rotate(135deg);
+    transform: rotate(45deg);
   }
   .xp::details-content {
     block-size: 0;
@@ -215,8 +216,9 @@ const school = rows.filter((r) => r.kind === 'education')
     font-size: clamp(0.98rem, 1.1vw, 1.2rem);
   }
   @media (hover: hover) {
+    /* Hover: the plus leans part of the way toward a cross */
     .xp:not([open]) summary:hover .xp-plus {
-      transform: rotate(90deg);
+      transform: rotate(22deg);
     }
   }
   @media (max-width: 520px) {
