@@ -154,6 +154,17 @@ const school = rows.filter((r) => r.kind === 'education')
     padding: clamp(1.4rem, 2.6vw, 2.6rem) 0;
     cursor: pointer;
     list-style: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  /* Keyboard focus keeps a ring; a tap or click does not. */
+  .xp summary:focus:not(:focus-visible) {
+    outline: none;
+  }
+  .xp summary:focus-visible {
+    outline-offset: 4px;
+    border-radius: 4px;
   }
   .xp summary::-webkit-details-marker {
     display: none;

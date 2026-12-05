@@ -71,8 +71,8 @@ const linkClass = (active: boolean) => [
           aria-expanded="false"
           aria-controls="menu-sheet"
         >
-          <span class="burger-line burger-top" aria-hidden="true"></span>
-          <span class="burger-line burger-bottom" aria-hidden="true"></span>
+          <svg class="burger-line burger-top" viewBox="0 0 26 8" aria-hidden="true"><path d="M1.6 4.6C6.4 3.2 12.2 3.9 16.8 3.4C19.6 3.1 22.4 3.6 24.4 3.2" /></svg>
+          <svg class="burger-line burger-bottom" viewBox="0 0 26 8" aria-hidden="true"><path d="M1.8 3.6C5.6 4.4 10.6 4.1 15.4 4.6C18.8 4.9 21.6 4.2 24.2 4.7" /></svg>
         </button>
       </div>
     </div>
@@ -105,27 +105,34 @@ const linkClass = (active: boolean) => [
   .burger {
     position: relative;
   }
+  /* Each line is a hand-drawn pen stroke, so both the two lines and the cross look drawn. */
   .burger-line {
     position: absolute;
     left: 50%;
     top: 50%;
-    width: 22px;
-    height: 2px;
-    border-radius: 2px;
-    background: hsl(var(--foreground));
+    width: 26px;
+    height: 8px;
+    overflow: visible;
     transition: transform 420ms var(--ease-out-expo);
   }
+  .burger-line path {
+    fill: none;
+    stroke: hsl(var(--foreground));
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
   .burger-top {
-    transform: translate(-50%, -50%) translateY(-4px);
+    transform: translate(-50%, -50%) translateY(-4.5px) rotate(-1deg);
   }
   .burger-bottom {
-    transform: translate(-50%, -50%) translateY(4px);
+    transform: translate(-50%, -50%) translateY(4.5px) rotate(1.5deg);
   }
   .burger[aria-expanded='true'] .burger-top {
-    transform: translate(-50%, -50%) rotate(45deg);
+    transform: translate(-50%, -50%) rotate(43deg);
   }
   .burger[aria-expanded='true'] .burger-bottom {
-    transform: translate(-50%, -50%) rotate(-45deg);
+    transform: translate(-50%, -50%) rotate(-46deg);
   }
 
   /* Phones: the bar stays pinned to the top on a solid ground, and stays above the open menu. */

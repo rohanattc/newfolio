@@ -113,7 +113,7 @@
   }
 
   html {
-    -webkit-tap-highlight-color: hsl(var(--primary) / 0.12);
+    -webkit-tap-highlight-color: transparent;
     color-scheme: light only;
     @apply bg-background text-foreground;
     scroll-padding-top: 6rem;
