@@ -223,7 +223,7 @@
   /* Serif display voice */
   .serif {
     font-family: 'Gambetta', ui-serif, Georgia, serif;
-    font-weight: 400;
+    font-weight: 500;
     letter-spacing: -0.025em;
   }
 
@@ -340,7 +340,8 @@
     h2,
     h3 {
       font-family: 'Gambetta', ui-serif, Georgia, serif;
-      letter-spacing: -0.01em;
+      font-weight: 500;
+      letter-spacing: -0.02em;
     }
     h2 {
       font-size: 1.85rem;
