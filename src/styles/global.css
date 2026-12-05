@@ -106,56 +106,6 @@
     --dur-reveal: 650ms;
   }
 
-  /* Dark: the espresso field becomes the ground, paper becomes the ink */
-  .dark {
-    --background: 24 26% 7%;
-    --foreground: 38 36% 91%;
-    --card: 24 22% 10%;
-    --card-foreground: 38 36% 91%;
-
-    --band: 232 76% 41%;
-    --primary: 230 100% 79%;
-    --primary-foreground: 24 30% 8%;
-
-    --espresso: 24 30% 3.5%;
-    --espresso-foreground: 40 42% 92%;
-    --espresso-mute: 34 14% 66%;
-    --espresso-link: 230 100% 82%;
-
-    --doodle-ink: 38 36% 88%;
-    --doodle-sky: 208 52% 58%;
-    --doodle-leaf: 96 30% 48%;
-    --doodle-tomato: 9 66% 54%;
-    --doodle-butter: 42 70% 56%;
-
-    --room-shade: 0 0% 0%;
-    --room: 24 24% 6%;
-    --room-ink: 38 30% 92%;
-    --room-mute: 32 10% 64%;
-    --room-line: 26 14% 18%;
-
-    --secondary: 24 16% 15%;
-    --secondary-foreground: 38 36% 91%;
-    --muted: 24 18% 12%;
-    --muted-foreground: 34 12% 66%;
-    --accent: 230 30% 19%;
-    --accent-foreground: 230 100% 86%;
-
-    --additive: 158 72% 28%;
-    --additive-foreground: 0 0% 100%;
-
-    --destructive: 0 72% 60%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 26 14% 19%;
-    --input: 30 8% 46%;
-    --ring: 230 100% 79%;
-
-    --card-shadow: 0 1px 0 hsl(40 40% 90% / 0.03), 0 20px 44px -24px hsl(0 0% 0% / 0.8);
-    --scribble: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 6' preserveAspectRatio='none'%3E%3Cpath d='M1.5 3.8C14 2 30 1.8 58.5 3.2' fill='none' stroke='%2397A6FF' stroke-opacity='.6' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
-    --scribble-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 9' preserveAspectRatio='none'%3E%3Cpath d='M2 6C30 3.2 70 2.4 118 4.4M8 7.6C40 5.6 76 5.4 104 6.4' fill='none' stroke='%2397A6FF' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
-  }
-
   *,
   *::before,
   *::after {
@@ -164,14 +114,11 @@
 
   html {
     -webkit-tap-highlight-color: hsl(var(--primary) / 0.12);
-    color-scheme: light;
+    color-scheme: light only;
     @apply bg-background text-foreground;
     scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
 
-    &.dark {
-      color-scheme: dark;
-    }
   }
 
   body {
@@ -267,6 +214,12 @@
 }
 
 @layer components {
+  /* Belle's side margins: about 5.4% of the window on each side */
+  .page-x {
+    padding-left: max(1.25rem, 5.4vw, env(safe-area-inset-left));
+    padding-right: max(1.25rem, 5.4vw, env(safe-area-inset-right));
+  }
+
   /* Serif display voice */
   .serif {
     font-family: 'Gambetta', ui-serif, Georgia, serif;
@@ -281,7 +234,7 @@
 
   /* Dashed hairline card */
   .sheet {
-    @apply rounded-[20px] border border-dashed bg-card;
+    @apply rounded-md border border-dashed bg-card;
     border-color: hsl(var(--input) / 0.55);
   }
 
@@ -443,7 +396,7 @@
       }
 
       pre {
-        @apply static max-h-[600px] overflow-auto rounded-xl border bg-card py-4 text-sm leading-loose;
+        @apply static max-h-[600px] overflow-auto rounded-md border bg-card py-4 text-sm leading-loose;
 
         > code {
           @apply whitespace-pre-wrap;
@@ -497,33 +450,4 @@ html[data-reveal] [data-rise]:not([data-shown]) {
     opacity 900ms var(--ease-out-expo),
     transform 900ms var(--ease-out-expo);
   transition-delay: var(--rise-delay, 0ms);
-}
-
-/* Theme reveal: the new theme grows as a circle from the toggle button.
-   Scoped to html.theme-reveal so page-navigation view transitions are untouched. */
-html.theme-reveal::view-transition-old(root),
-html.theme-reveal::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-html.theme-reveal::view-transition-old(root) {
-  z-index: 1;
-}
-html.theme-reveal::view-transition-new(root) {
-  z-index: 2;
-  clip-path: circle(0px at var(--reveal-x, 50%) var(--reveal-y, 50%));
-}
-
-@keyframes theme-icon-in {
-  from {
-    opacity: 0;
-    transform: rotate(-90deg) scale(0.6);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-[data-theme-toggle][data-swapped] svg {
-  animation: theme-icon-in var(--dur-base) var(--ease-out-expo) both;
 }

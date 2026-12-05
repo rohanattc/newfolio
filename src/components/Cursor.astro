@@ -108,7 +108,7 @@
       raf = 0
       return
     }
-    const k = reduce.matches ? 1 : 0.24
+    const k = reduce.matches ? 1 : 0.55
     cx += (x - cx) * k
     cy += (y - cy) * k
     c.style.setProperty('--cx', `${cx.toFixed(1)}px`)

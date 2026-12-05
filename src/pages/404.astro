@@ -1,9 +1,9 @@
 ---
 import Container from '@/components/Container.astro'
-import Doodle from '@/components/Doodle.astro'
+import plane from '@/assets/doodles/plane.png'
+import { Image } from 'astro:assets'
 import { SITE } from '@/consts'
 import Layout from '@/layouts/Layout.astro'
-import { SHAPES } from '@/lib/doodles/shapes'
 
 const links = [
   { href: '/', label: 'Home', blurb: 'Hello, and the work.' },
@@ -15,7 +15,7 @@ const links = [
 <Layout title="Page not found" description={SITE.DESCRIPTION}>
   <Container class="max-w-3xl">
     <div class="relative pt-10 text-center sm:pt-20">
-      <span class="lost-doodle" aria-hidden="true"><Doodle shape={SHAPES.plane} class="size-full" /></span>
+      <span class="lost-doodle" aria-hidden="true"><Image src={plane} alt="" width={160} class="h-auto w-full" /></span>
       <h1 class="serif text-[2.75rem] leading-none sm:text-[3.87rem]">This page wandered off.</h1>
       <p class="mx-auto mt-4 max-w-md text-muted-foreground">
         The link may be old, or the page may have moved. Pick up from one of these.
@@ -40,7 +40,7 @@ const links = [
   .lost-doodle {
     display: block;
     width: 4.5rem;
-    height: 4.5rem;
+    height: auto;
     margin: 0 auto 1.5rem;
     transform: rotate(-12deg);
   }

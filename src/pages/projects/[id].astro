@@ -144,14 +144,14 @@ const others = [prev, next].filter(
   .cover {
     position: relative;
     overflow: hidden;
-    border-radius: 26px;
+    border-radius: 6px;
     aspect-ratio: 16 / 9;
     background: hsl(var(--secondary));
   }
   @media (max-width: 639px) {
     .cover {
       aspect-ratio: 4 / 3.4;
-      border-radius: 20px;
+      border-radius: 6px;
     }
   }
   .cover :global(.cover-img) {
@@ -167,13 +167,9 @@ const others = [prev, next].filter(
     background: hsl(32 70% 52% / 0.14);
     mix-blend-mode: multiply;
   }
-  :global(.dark) .cover-grade {
-    background: hsl(24 40% 6% / 0.28);
-    mix-blend-mode: normal;
-  }
   .next-photo {
     overflow: hidden;
-    border-radius: 18px;
+    border-radius: 6px;
     aspect-ratio: 16 / 10;
     background: hsl(var(--secondary));
   }

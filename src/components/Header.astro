@@ -1,6 +1,5 @@
 ---
 import Container from '@/components/Container.astro'
-import ThemeToggle from '@/components/ThemeToggle.astro'
 import Wordmark from '@/components/Wordmark.astro'
 import { NAV_LEFT, NAV_LINKS, NAV_RIGHT, PROFILE } from '@/consts'
 import { Icon } from 'astro-icon/components'
@@ -15,16 +14,16 @@ const isActive = (href: string) => {
 }
 
 const linkClass = (active: boolean) => [
-  'nav-link relative px-1 py-2 text-[0.95rem] no-underline transition-colors duration-200',
+  'nav-link relative py-2 no-underline transition-colors duration-200',
   active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
 ]
 ---
 
 <header class="relative z-20">
   <Container>
-    <div class="grid h-20 grid-cols-[1fr_auto_1fr] items-center sm:h-24">
+    <div class="head-row grid grid-cols-[1fr_auto_1fr] items-center">
       <nav aria-label="Primary left" class="hidden justify-self-end sm:block">
-        <ul class="flex items-center gap-6 pr-8 lg:gap-9 lg:pr-12">
+        <ul class="nav-list flex items-center pr-[4.2vw]">
           {
             NAV_LEFT.map((item) => (
               <li>
@@ -43,12 +42,12 @@ const linkClass = (active: boolean) => [
       <span class="sm:hidden"></span>
 
       <a href="/" class="block text-foreground" aria-label="rohan, home">
-        <Wordmark class="h-9 w-auto sm:h-10" />
+        <Wordmark class="head-mark" />
       </a>
 
       <div class="flex items-center justify-self-start max-sm:justify-self-end">
         <nav aria-label="Primary right" class="hidden sm:block">
-          <ul class="flex items-center gap-6 pl-8 lg:gap-9 lg:pl-12">
+          <ul class="nav-list flex items-center pl-[4.2vw]">
             {
               NAV_RIGHT.map((item) => (
                 <li>
@@ -114,7 +113,6 @@ const linkClass = (active: boolean) => [
     </nav>
     <div class="menu-foot mt-auto flex items-center justify-between px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
       <p class="text-sm text-muted-foreground">{PROFILE.role}<br />{PROFILE.status}</p>
-      <ThemeToggle />
     </div>
     <svg viewBox="0 0 48 48" class="menu-star" aria-hidden="true">
       <path class="ink" d="M24 6C25 17 31 23 42 24C31 25 25 31 24 42C23 31 17 25 6 24C17 23 23 17 24 6Z" />
@@ -123,18 +121,17 @@ const linkClass = (active: boolean) => [
 </header>
 
 <style>
-  .nav-link[aria-current='page']::after {
-    content: '';
-    position: absolute;
-    left: -2px;
-    right: -2px;
-    bottom: -2px;
-    height: 7px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 7' preserveAspectRatio='none'%3E%3Cpath d='M1.5 4.6C14 2.4 30 2.2 58.5 3.6' fill='none' stroke='%232440F5' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
-      center / 100% 100% no-repeat;
+  .head-row {
+    height: clamp(5rem, 6.4vw, 8rem);
   }
-  :global(.dark) .nav-link[aria-current='page']::after {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 7' preserveAspectRatio='none'%3E%3Cpath d='M1.5 4.6C14 2.4 30 2.2 58.5 3.6' fill='none' stroke='%2397A6FF' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  .nav-list {
+    gap: 2.8vw;
+  }
+  .nav-link {
+    font-size: clamp(0.95rem, 1.2vw, 1.4rem);
+  }
+  :global(.head-mark) {
+    height: clamp(2.1rem, 2.7vw, 3.3rem);
   }
 
   .menu-sheet {

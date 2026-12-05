@@ -1,6 +1,5 @@
 ---
 import Container from '@/components/Container.astro'
-import ThemeToggle from '@/components/ThemeToggle.astro'
 import Wordmark from '@/components/Wordmark.astro'
 import { MAILTO, NAV_LINKS, PROFILE, SITE, SOCIAL_LINKS } from '@/consts'
 
@@ -46,7 +45,7 @@ const external = (href: string) => href.startsWith('http')
     <div class="grid gap-10 border-t border-espresso-foreground/10 py-10 sm:grid-cols-[1.4fr_1fr_1fr_auto] sm:gap-8">
       <div class="flex flex-col gap-3">
         <a href="/" class="w-fit text-espresso-foreground" aria-label="rohan, home">
-          <Wordmark class="h-10 w-auto" />
+          <Wordmark variant="cream" class="h-10 w-auto" />
         </a>
         <p class="meta !text-espresso-mute">&copy; <time>{year}</time> Rohan. Drawn and built by hand in Bengaluru.</p>
       </div>
@@ -96,9 +95,6 @@ const external = (href: string) => href.startsWith('http')
             stroke-linejoin="round"
           />
         </svg>
-        <div class="foot-toggle">
-          <ThemeToggle />
-        </div>
       </div>
     </div>
     <div class="pb-[max(6rem,calc(env(safe-area-inset-bottom)+5rem))] sm:pb-8"></div>
@@ -162,15 +158,6 @@ const external = (href: string) => href.startsWith('http')
   @keyframes stamp-turn {
     to {
       transform: rotate(360deg);
-    }
-  }
-  .foot-toggle :global(.icon-btn) {
-    color: hsl(var(--espresso-foreground));
-    border-color: hsl(var(--espresso-foreground) / 0.25);
-  }
-  @media (hover: hover) {
-    .foot-toggle :global(.icon-btn:hover) {
-      background: hsl(var(--espresso-foreground) / 0.1);
     }
   }
 </style>
