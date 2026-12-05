@@ -19,7 +19,7 @@ const linkClass = (active: boolean) => [
 ]
 ---
 
-<header class="relative z-20">
+<header class="site-head relative z-20">
   <Container>
     <div class="head-row grid grid-cols-[1fr_auto_1fr] items-center">
       <nav aria-label="Primary left" class="hidden justify-self-end sm:block">
@@ -121,12 +121,24 @@ const linkClass = (active: boolean) => [
 </header>
 
 <style>
+  /* Phones: the bar stays pinned to the top on a solid ground. */
+  @media (max-width: 639px) {
+    .site-head {
+      position: sticky;
+      top: 0;
+      background: hsl(var(--background));
+      border-bottom: 1px solid hsl(var(--border) / 0.7);
+    }
+    .head-row {
+      height: 4.25rem;
+    }
+  }
   .head-row {
     height: clamp(5rem, 6.4vw, 8rem);
   }
   /* As the page scrolls away from the top, the bar shrinks and fades (like Belle's). */
   @supports (animation-timeline: scroll()) {
-    @media (prefers-reduced-motion: no-preference) {
+    @media (prefers-reduced-motion: no-preference) and (min-width: 640px) {
       .head-row {
         transform-origin: 50% 0%;
         animation: head-shrink linear both;
