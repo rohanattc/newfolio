@@ -1,8 +1,7 @@
 ---
 import Container from '@/components/Container.astro'
 import Wordmark from '@/components/Wordmark.astro'
-import { NAV_LEFT, NAV_LINKS, NAV_RIGHT, PROFILE } from '@/consts'
-import { Icon } from 'astro-icon/components'
+import { NAV_LEFT, NAV_LINKS, NAV_RIGHT } from '@/consts'
 
 const path = Astro.url.pathname
 
@@ -80,34 +79,24 @@ const linkClass = (active: boolean) => [
   </Container>
 
   <div id="menu-sheet" class="menu-sheet sm:hidden" data-menu-sheet hidden>
-    <nav aria-label="Menu" class="px-6 pt-28">
-      <ul class="flex flex-col gap-2">
-        <li style="--n:0">
-          <a href="/" class="menu-link serif" aria-current={path === '/' ? 'page' : undefined}>Home</a>
-        </li>
+    <nav aria-label="Menu">
+      <ul class="menu-list">
         {
           NAV_LINKS.map((item, i) => (
-            <li style={`--n:${i + 1}`}>
+            <li style={`--n:${i}`}>
               <a
                 href={item.href}
-                class="menu-link serif"
+                class="menu-link"
                 aria-current={isActive(item.href) ? 'page' : undefined}
                 {...(isExternal(item.href) ? { target: '_blank', rel: 'noopener' } : {})}
               >
                 {item.label}
-                {isExternal(item.href) && <Icon name="lucide:arrow-up-right" class="ml-1 inline size-6 align-[0.1em] text-muted-foreground" />}
               </a>
             </li>
           ))
         }
       </ul>
     </nav>
-    <div class="menu-foot mt-auto flex items-center justify-between px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-      <p class="text-sm text-muted-foreground">{PROFILE.role}<br />{PROFILE.status}</p>
-    </div>
-    <svg viewBox="0 0 48 48" class="menu-star" aria-hidden="true">
-      <path class="ink" d="M24 6C25 17 31 23 42 24C31 25 25 31 24 42C23 31 17 25 6 24C17 23 23 17 24 6Z" />
-    </svg>
   </div>
 </header>
 
@@ -149,7 +138,6 @@ const linkClass = (active: boolean) => [
       position: sticky;
       top: 0;
       background: hsl(var(--background));
-      border-bottom: 1px solid hsl(var(--border) / 0.7);
     }
     .head-row {
       height: 4.25rem;
@@ -185,14 +173,16 @@ const linkClass = (active: boolean) => [
     height: clamp(2.1rem, 2.7vw, 3.3rem);
   }
 
+  /* Phone menu, like Belle's: a cream panel drops from under the bar, links right-aligned. */
   .menu-sheet {
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
+    right: 0;
     z-index: 50;
-    display: flex;
-    flex-direction: column;
+    padding: 5.75rem 1.4rem 1.75rem;
     background: hsl(var(--background));
-    overflow: hidden;
+    box-shadow: 0 24px 40px -28px hsl(26 40% 18% / 0.35);
   }
   .menu-sheet[hidden] {
     display: none;
@@ -203,20 +193,27 @@ const linkClass = (active: boolean) => [
     }
   }
   .menu-sheet:not([hidden]) {
-    animation: sheet-in 420ms var(--ease-out-expo) both;
+    animation: sheet-in 460ms var(--ease-out-expo) both;
   }
   @keyframes sheet-in {
     from {
-      clip-path: circle(0% at calc(100% - 2.25rem) 2.5rem);
+      clip-path: inset(0 0 100% 0);
     }
     to {
-      clip-path: circle(150% at calc(100% - 2.25rem) 2.5rem);
+      clip-path: inset(0 0 0 0);
     }
+  }
+  .menu-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1.6rem;
   }
   .menu-link {
     display: block;
-    font-size: clamp(2.6rem, 13vw, 3.6rem);
-    line-height: 1.08;
+    font-size: 1.85rem;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
     color: hsl(var(--muted-foreground));
     text-decoration: none;
   }
@@ -224,23 +221,13 @@ const linkClass = (active: boolean) => [
     color: hsl(var(--foreground));
   }
   .menu-sheet:not([hidden]) li {
-    animation: link-in 560ms var(--ease-out-expo) calc(120ms + var(--n) * 55ms) both;
+    animation: link-in 520ms var(--ease-out-expo) calc(80ms + var(--n) * 50ms) both;
   }
   @keyframes link-in {
     from {
       opacity: 0;
-      transform: translateY(24px) rotate(2deg);
+      transform: translateY(-8px);
     }
-  }
-  .menu-star {
-    position: absolute;
-    right: 1.75rem;
-    bottom: 7rem;
-    width: 4.5rem;
-    transform: rotate(10deg);
-  }
-  .menu-star path {
-    fill: hsl(var(--doodle-butter));
   }
 </style>
 
@@ -269,7 +256,6 @@ const linkClass = (active: boolean) => [
     sheet.hidden = !next
     toggle.setAttribute('aria-expanded', String(next))
     toggle.setAttribute('aria-label', next ? 'Close menu' : 'Open menu')
-    document.documentElement.style.overflow = next ? 'hidden' : ''
   }
 
   function initMenu() {
@@ -282,6 +268,13 @@ const linkClass = (active: boolean) => [
       if (link && !link.target) setOpen(false)
     })
   }
+
+  document.addEventListener('click', (event) => {
+    const { toggle, sheet } = els()
+    if (!toggle || !sheet || sheet.hidden) return
+    const t = event.target as Node
+    if (!sheet.contains(t) && !toggle.contains(t)) setOpen(false)
+  })
 
   document.addEventListener('keydown', (event) => {
     const { sheet } = els()
