@@ -1,0 +1,384 @@
+---
+import Doodle from '@/components/Doodle.astro'
+import { HERO, MAILTO, PROFILE } from '@/consts'
+import { CAT, GUY, HERO_DOODLES, SHAPES } from '@/lib/doodles/shapes'
+
+// Draw order: closest to the greeting first, so the drawing spreads outward.
+const dist = (p: (typeof HERO_DOODLES)[number]) => {
+  const s = p.desk ?? p.phone!
+  return Math.hypot(s.x - 50, (s.y - 44) * 1.4)
+}
+const order = [...HERO_DOODLES]
+  .map((p, i) => ({ i, d: dist(p) }))
+  .sort((a, b) => a.d - b.d)
+  .map((o) => o.i)
+const delayOf = (i: number) => 520 + order.indexOf(i) * 70
+
+const style = (p: (typeof HERO_DOODLES)[number], i: number) => {
+  const v: string[] = [`--d:${delayOf(i)}ms`, `--bob:${(3.2 + ((i * 7) % 5) * 0.45).toFixed(2)}s`]
+  if (p.desk) v.push(`--x:${p.desk.x}%`, `--y:${p.desk.y}%`, `--s:${p.desk.s}px`, `--r:${p.desk.r ?? 0}deg`)
+  if (p.phone) v.push(`--px:${p.phone.x}%`, `--py:${p.phone.y}%`, `--ps:${p.phone.s}px`, `--pr:${p.phone.r ?? 0}deg`)
+  return v.join(';')
+}
+---
+
+<section class="hero" aria-labelledby="hero-title" data-hero data-drawing>
+  <div class="hero-field" data-hero-field>
+    {
+      HERO_DOODLES.map((p, i) => (
+        <span
+          class:list={['dd', !p.desk && 'dd-phone-only', !p.phone && 'dd-desk-only']}
+          style={style(p, i)}
+          data-doodle
+          aria-hidden="true"
+        >
+          <span class="dd-push">
+            <span class="dd-bob">
+              <Doodle shape={SHAPES[p.name]} class="size-full" />
+            </span>
+          </span>
+        </span>
+      ))
+    }
+
+    <div class="hero-copy">
+      <h1 id="hero-title" class="serif hero-title">
+        <span class="hero-hello">{HERO.hello}</span>
+        <span class="hero-line">{HERO.line}</span>
+      </h1>
+      <div class="hero-cta">
+        <a href={MAILTO} class="btn btn-primary">Let's chat</a>
+        <p class="text-left text-[0.8rem] leading-snug">
+          <span class="block font-medium">{PROFILE.role}</span>
+          <span class="block text-muted-foreground">{PROFILE.status}</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="horizon" aria-hidden="true">
+      <svg viewBox="0 0 1000 10" preserveAspectRatio="none" class="horizon-line">
+        <path class="ink doodle-line" pathLength="1" d="M2 5.4C180 3.6 340 6.4 520 4.8C700 3.4 860 6 998 4.6" />
+      </svg>
+      <span class="cat" style="--d:1900ms"><Doodle shape={CAT} class="size-full" /></span>
+      <span class="guy" style="--d:1650ms" data-doodle><span class="dd-push"><Doodle shape={GUY} class="size-full" /></span></span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+  }
+  .hero-field {
+    position: relative;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 76rem;
+    height: clamp(560px, calc(100svh - 11rem), 720px);
+  }
+
+  /* Doodles: centred on their spot; phones get their own arrangement. */
+  .dd {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--s);
+    height: var(--s);
+    transform: translate(-50%, -50%) rotate(var(--r));
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dd-phone-only {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .dd {
+      width: calc(var(--s) * 1.4);
+      height: calc(var(--s) * 1.4);
+    }
+  }
+  @media (max-width: 639px) {
+    .dd {
+      left: var(--px);
+      top: var(--py);
+      width: calc(var(--ps) * 1.2);
+      height: calc(var(--ps) * 1.2);
+      transform: translate(-50%, -50%) rotate(var(--pr));
+    }
+    .dd-phone-only {
+      display: block;
+    }
+    .dd-desk-only {
+      display: none;
+    }
+  }
+  .dd-push {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: translate(var(--mx, 0px), var(--my, 0px));
+    transition: transform 700ms var(--ease-out-expo);
+  }
+  .dd-bob {
+    display: block;
+    width: 100%;
+    height: 100%;
+    animation: bob var(--bob) ease-in-out calc(var(--d) + 1200ms) infinite alternate;
+  }
+  @keyframes bob {
+    from {
+      transform: translateY(0) rotate(0deg);
+    }
+    to {
+      transform: translateY(-5px) rotate(3deg);
+    }
+  }
+  .guy[data-wiggle] .dd-push,
+  .dd[data-wiggle] .dd-bob {
+    animation: wiggle 620ms var(--ease-out-expo);
+  }
+  @keyframes wiggle {
+    0% { transform: rotate(0) scale(1); }
+    18% { transform: rotate(-14deg) scale(1.14, 0.9); }
+    40% { transform: rotate(11deg) scale(0.95, 1.08); }
+    62% { transform: rotate(-6deg) scale(1.03); }
+    100% { transform: rotate(0) scale(1); }
+  }
+
+  /* The greeting */
+  .hero-copy {
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    width: min(40rem, 86%);
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+  .hero-title {
+    font-size: clamp(1.55rem, 1rem + 1.75vw, 2.4rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+  .hero-hello {
+    display: block;
+  }
+  .hero-line {
+    display: block;
+    color: hsl(var(--muted-foreground));
+  }
+  .hero-cta {
+    margin-top: 1.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+  /* Tablets: a narrower greeting keeps the side doodles clear of the text */
+  @media (min-width: 640px) and (max-width: 1279px) {
+    .hero-copy {
+      width: min(34rem, 56%);
+    }
+  }
+  @media (max-width: 639px) {
+    .hero-field {
+      height: clamp(600px, calc(100svh - 8.5rem), 720px);
+    }
+    .hero-copy {
+      top: 47%;
+      width: 94%;
+    }
+  }
+
+  /* Ground line with the cat and the guy sitting on it */
+  .horizon {
+    position: absolute;
+    left: 3%;
+    right: 3%;
+    bottom: 7%;
+    height: 0;
+  }
+  .horizon-line {
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 100%;
+    height: 10px;
+    overflow: visible;
+  }
+  .cat {
+    position: absolute;
+    left: 6%;
+    bottom: -2px;
+    width: clamp(110px, 11vw, 160px);
+    aspect-ratio: 112 / 50;
+  }
+  .guy {
+    position: absolute;
+    right: 7%;
+    bottom: -4px;
+    width: clamp(150px, 14.5vw, 210px);
+    aspect-ratio: 140 / 150;
+    cursor: pointer;
+  }
+  @media (max-width: 639px) {
+    .horizon {
+      bottom: 6%;
+    }
+    .cat {
+      left: 2%;
+      width: 92px;
+    }
+    .guy {
+      right: 3%;
+      width: 108px;
+    }
+  }
+
+  /* Draw-in: strokes sketch themselves, then the colour washes in behind them.
+     The script drops [data-drawing] once it has played, so lines never stay dashed. */
+  @media (prefers-reduced-motion: reduce) {
+    .hero[data-drawing] :global(.doodle-line) {
+      stroke-dasharray: none !important;
+      animation: none !important;
+    }
+  }
+  .hero[data-drawing] :global(.doodle-line) {
+    stroke-dasharray: 1;
+    animation: draw 1100ms cubic-bezier(0.45, 0, 0.2, 1) var(--d, 0ms) both;
+  }
+  .hero[data-drawing] .horizon-line :global(.doodle-line) {
+    animation-duration: 1500ms;
+    --d: 1250ms;
+  }
+  .hero[data-drawing] :global(.doodle-fill),
+  .hero[data-drawing] :global(.doodle-dot) {
+    animation: wash 500ms ease-out calc(var(--d, 0ms) + 650ms) both;
+  }
+  .hero[data-drawing] .hero-hello,
+  .hero[data-drawing] .hero-line,
+  .hero[data-drawing] .hero-cta {
+    animation: rise 900ms var(--ease-out-expo) both;
+  }
+  .hero[data-drawing] .hero-hello {
+    animation-delay: 80ms;
+  }
+  .hero[data-drawing] .hero-line {
+    animation-delay: 200ms;
+  }
+  .hero[data-drawing] .hero-cta {
+    animation-delay: 380ms;
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes wash {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+      filter: blur(4px);
+    }
+  }
+
+  /* A little star that pops where a doodle is tapped */
+  :global(.pop-star) {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    pointer-events: none;
+    animation: pop 700ms var(--ease-out-expo) forwards;
+  }
+  @keyframes pop {
+    from {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+    }
+    to {
+      opacity: 0;
+      transform: translate(-50%, -160%) scale(1.15) rotate(40deg);
+    }
+  }
+</style>
+
+<script>
+  const STAR =
+    '<svg viewBox="0 0 48 48" class="pop-star-svg" aria-hidden="true"><path d="M24 6C25 17 31 23 42 24C31 25 25 31 24 42C23 31 17 25 6 24C17 23 23 17 24 6Z" fill="hsl(var(--doodle-butter))" stroke="hsl(var(--doodle-ink))" stroke-width="2.4" stroke-linejoin="round"/></svg>'
+
+  function initHero() {
+    const hero = document.querySelector<HTMLElement>('[data-hero]')
+    const field = hero?.querySelector<HTMLElement>('[data-hero-field]')
+    if (!hero || !field || hero.dataset.bound) return
+    hero.dataset.bound = 'true'
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduce) hero.removeAttribute('data-drawing')
+    else window.setTimeout(() => hero.removeAttribute('data-drawing'), 4200)
+
+    const doodles = [...field.querySelectorAll<HTMLElement>('[data-doodle]')]
+
+    // Tap or click a doodle: it wiggles and a star pops out.
+    doodles.forEach((d) => {
+      d.addEventListener('pointerdown', (event) => {
+        if (reduce) return
+        d.removeAttribute('data-wiggle')
+        void d.offsetWidth
+        d.setAttribute('data-wiggle', '')
+        const box = field.getBoundingClientRect()
+        const star = document.createElement('span')
+        star.className = 'pop-star'
+        star.innerHTML = STAR
+        star.style.left = `${event.clientX - box.left}px`
+        star.style.top = `${event.clientY - box.top}px`
+        field.appendChild(star)
+        window.setTimeout(() => star.remove(), 760)
+      })
+      d.addEventListener('animationend', (event) => {
+        if (event.animationName.includes('wiggle')) d.removeAttribute('data-wiggle')
+      })
+    })
+
+    // Fine pointers nudge nearby doodles out of the way.
+    if (reduce || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
+    let raf = 0
+    let px = -9999
+    let py = -9999
+    const RANGE = 150
+    const PUSH = 22
+    const update = () => {
+      raf = 0
+      for (const d of doodles) {
+        const push = d.querySelector<HTMLElement>('.dd-push')
+        if (!push) continue
+        const r = d.getBoundingClientRect()
+        const dx = r.left + r.width / 2 - px
+        const dy = r.top + r.height / 2 - py
+        const dist = Math.hypot(dx, dy)
+        if (dist < RANGE && dist > 0.1) {
+          const f = (1 - dist / RANGE) ** 2 * PUSH
+          push.style.setProperty('--mx', `${((dx / dist) * f).toFixed(1)}px`)
+          push.style.setProperty('--my', `${((dy / dist) * f).toFixed(1)}px`)
+        } else {
+          push.style.removeProperty('--mx')
+          push.style.removeProperty('--my')
+        }
+      }
+    }
+    field.addEventListener('pointermove', (event) => {
+      px = event.clientX
+      py = event.clientY
+      if (!raf) raf = requestAnimationFrame(update)
+    })
+    field.addEventListener('pointerleave', () => {
+      px = py = -9999
+      if (!raf) raf = requestAnimationFrame(update)
+    })
+  }
+  document.addEventListener('astro:page-load', initHero)
+</script>

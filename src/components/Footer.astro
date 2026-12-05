@@ -1,26 +1,276 @@
 ---
 import Container from '@/components/Container.astro'
-import { PROFILE, SOCIAL_LINKS } from '@/consts'
-import SocialIcons from './SocialIcons.astro'
+import ThemeToggle from '@/components/ThemeToggle.astro'
+import Wordmark from '@/components/Wordmark.astro'
+import { MAILTO, NAV_LINKS, PROFILE, SITE, SOCIAL_LINKS } from '@/consts'
+
+// Tags that float around the closing line; they can be picked up and thrown.
+const TAGS = [
+  { label: 'Backend', desk: 'left:4%;top:6%;--r:-8deg', phone: 'left:2%;top:0%;--r:-8deg' },
+  { label: 'System design', desk: 'right:3%;top:2%;--r:6deg', phone: 'right:0%;top:4%;--r:6deg' },
+  { label: 'AWS', desk: 'left:13%;top:62%;--r:7deg', phone: 'left:4%;top:82%;--r:7deg' },
+  { label: 'Digital art', desk: 'right:12%;top:58%;--r:-5deg', phone: 'right:4%;top:86%;--r:-5deg' },
+  { label: 'AI', desk: 'left:30%;top:-6%;--r:-3deg', phone: 'left:44%;top:-4%;--r:-3deg' },
+]
+const year = new Date().getFullYear()
+const external = (href: string) => href.startsWith('http')
 ---
 
-<footer data-crab-perch class="mt-16 border-t bg-card pb-[env(safe-area-inset-bottom)]">
-  <Container>
-    <div
-      class="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between"
-    >
-      <div class="flex flex-col gap-1">
-        <p class="text-sm font-semibold">
-          {PROFILE.name}
-          <span class="font-normal text-muted-foreground">
-            · {PROFILE.role} · {PROFILE.location}
-          </span>
-        </p>
-        <p class="meta">
-          &copy; <time>{new Date().getFullYear()}</time>
-        </p>
+<footer class="site-foot on-espresso relative mt-28 bg-espresso text-espresso-foreground sm:mt-40">
+  <span class="foot-arc" aria-hidden="true"></span>
+  <Container class="relative">
+    <div class="relative mx-auto max-w-4xl pb-16 pt-10 text-center sm:pb-20 sm:pt-6">
+      <div class="tag-field relative mx-auto pb-14 pt-14 sm:px-24 sm:pb-16 sm:pt-12" data-tag-field>
+        <h2 class="serif text-[2.49rem] leading-[0.98] sm:text-[3.85rem]">
+          Let's build something<br /><em>that holds up.</em>
+        </h2>
+        <ul class="sr-only">
+          {TAGS.map((t) => <li>{t.label}</li>)}
+        </ul>
+        {
+          TAGS.map((t) => (
+            <span class="tag" style={t.desk} data-phone-style={t.phone} data-tag aria-hidden="true">
+              {t.label}
+            </span>
+          ))
+        }
       </div>
-      <SocialIcons links={SOCIAL_LINKS} />
+
+      <p class="mx-auto mt-6 max-w-md text-[1.05rem] leading-relaxed text-espresso-mute">
+        I like problems with a few moving parts. Write to me at
+        <a class="foot-link" href={MAILTO}>{SITE.EMAIL}</a>, or open my
+        <a class="foot-link" href={PROFILE.resume} target="_blank" rel="noopener">resume</a>.
+      </p>
     </div>
+
+    <div class="grid gap-10 border-t border-espresso-foreground/10 py-10 sm:grid-cols-[1.4fr_1fr_1fr_auto] sm:gap-8">
+      <div class="flex flex-col gap-3">
+        <a href="/" class="w-fit text-espresso-foreground" aria-label="rohan, home">
+          <Wordmark class="h-10 w-auto" />
+        </a>
+        <p class="meta !text-espresso-mute">&copy; <time>{year}</time> Rohan. Drawn and built by hand in Bengaluru.</p>
+      </div>
+      <div>
+        <h3 class="meta !text-espresso-mute">Connect</h3>
+        <ul class="mt-3 flex flex-col gap-1.5 text-sm">
+          {
+            SOCIAL_LINKS.map((l) => (
+              <li>
+                <a class="foot-link" href={l.href} {...(external(l.href) ? { target: '_blank', rel: 'noopener' } : {})}>
+                  {l.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <h3 class="meta !text-espresso-mute">Site</h3>
+        <ul class="mt-3 flex flex-col gap-1.5 text-sm">
+          {
+            NAV_LINKS.map((l) => (
+              <li>
+                <a class="foot-link" href={l.href} {...(external(l.href) ? { target: '_blank', rel: 'noopener' } : {})}>
+                  {l.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="flex items-start justify-between gap-6 sm:flex-col sm:items-end">
+        <svg viewBox="0 0 120 120" class="stamp size-24 text-espresso-mute" aria-hidden="true">
+          <defs>
+            <path id="stamp-ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1 -88 0" />
+          </defs>
+          <g class="stamp-spin">
+            <text font-size="10.4" letter-spacing="2.6" fill="currentColor" font-family="JetBrains Mono, monospace">
+              <textPath href="#stamp-ring">ROHANDEV · BENGALURU · BUILT BY HAND ·</textPath>
+            </text>
+          </g>
+          <path
+            d="M60 44C61 54 66 59 76 60C66 61 61 66 60 76C59 66 54 61 44 60C54 59 59 54 60 44Z"
+            fill="hsl(var(--doodle-butter))"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <div class="foot-toggle">
+          <ThemeToggle />
+        </div>
+      </div>
+    </div>
+    <div class="pb-[max(6rem,calc(env(safe-area-inset-bottom)+5rem))] sm:pb-8"></div>
   </Container>
 </footer>
+
+<style>
+  .foot-arc {
+    position: absolute;
+    left: -15%;
+    right: -15%;
+    top: clamp(-5rem, -7vw, -2.25rem);
+    height: clamp(5rem, 16vw, 13rem);
+    border-radius: 50%;
+    background: hsl(var(--espresso));
+    pointer-events: none;
+  }
+  .site-foot {
+    overflow-x: clip;
+  }
+  .foot-link {
+    color: hsl(var(--espresso-link));
+    text-decoration: underline;
+    text-decoration-color: hsl(var(--espresso-link) / 0.4);
+    text-underline-offset: 4px;
+    transition: text-decoration-color var(--dur-base);
+  }
+  @media (hover: hover) {
+    .foot-link:hover {
+      text-decoration-color: hsl(var(--espresso-link));
+    }
+  }
+  .tag {
+    position: absolute;
+    display: inline-block;
+    padding: 0.45rem 1rem;
+    border: 1.5px solid hsl(var(--espresso-foreground) / 0.75);
+    border-radius: 999px;
+    font-size: 0.875rem;
+    line-height: 1;
+    white-space: nowrap;
+    color: hsl(var(--espresso-foreground));
+    background: hsl(var(--espresso));
+    transform: translate(var(--tx, 0px), var(--ty, 0px)) rotate(var(--r, 0deg)) scale(var(--s, 1));
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    will-change: transform;
+  }
+  .tag[data-held] {
+    cursor: grabbing;
+    --s: 1.08;
+    border-color: hsl(var(--espresso-foreground));
+    z-index: 2;
+  }
+  .stamp-spin {
+    transform-origin: 60px 60px;
+    animation: stamp-turn 28s linear infinite;
+  }
+  @keyframes stamp-turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .foot-toggle :global(.icon-btn) {
+    color: hsl(var(--espresso-foreground));
+    border-color: hsl(var(--espresso-foreground) / 0.25);
+  }
+  @media (hover: hover) {
+    .foot-toggle :global(.icon-btn:hover) {
+      background: hsl(var(--espresso-foreground) / 0.1);
+    }
+  }
+</style>
+
+<script>
+  // Footer tags: pick one up, fling it, and it springs home with a little overshoot.
+  type State = { x: number; y: number; vx: number; vy: number; raf: number }
+
+  function placeForViewport(field: HTMLElement) {
+    const phone = window.matchMedia('(max-width: 639px)').matches
+    field.querySelectorAll<HTMLElement>('[data-tag]').forEach((tag) => {
+      if (tag.dataset.deskStyle === undefined) tag.dataset.deskStyle = tag.getAttribute('style') ?? ''
+      tag.setAttribute('style', phone ? (tag.dataset.phoneStyle ?? '') : tag.dataset.deskStyle)
+    })
+  }
+
+  function initTags() {
+    const field = document.querySelector<HTMLElement>('[data-tag-field]')
+    if (!field || field.dataset.bound) return
+    field.dataset.bound = 'true'
+    placeForViewport(field)
+    window.matchMedia('(max-width: 639px)').addEventListener('change', () => placeForViewport(field))
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    field.querySelectorAll<HTMLElement>('[data-tag]').forEach((tag) => {
+      const s: State = { x: 0, y: 0, vx: 0, vy: 0, raf: 0 }
+      const put = () => {
+        tag.style.setProperty('--tx', `${s.x.toFixed(1)}px`)
+        tag.style.setProperty('--ty', `${s.y.toFixed(1)}px`)
+      }
+      const home = () => {
+        cancelAnimationFrame(s.raf)
+        if (reduce) {
+          s.x = s.y = 0
+          put()
+          return
+        }
+        let prev = performance.now()
+        const step = (now: number) => {
+          const dt = Math.min((now - prev) / 1000, 1 / 30)
+          prev = now
+          // Stiffness 140 with a damping ratio near 0.35: it swings past home once or twice.
+          const k = 140
+          const c = 2 * 0.35 * Math.sqrt(k)
+          s.vx += (-k * s.x - c * s.vx) * dt
+          s.vy += (-k * s.y - c * s.vy) * dt
+          s.x += s.vx * dt
+          s.y += s.vy * dt
+          put()
+          if (Math.abs(s.x) + Math.abs(s.y) + Math.abs(s.vx) + Math.abs(s.vy) < 0.4) {
+            s.x = s.y = s.vx = s.vy = 0
+            put()
+            return
+          }
+          s.raf = requestAnimationFrame(step)
+        }
+        s.raf = requestAnimationFrame(step)
+      }
+
+      let startX = 0
+      let startY = 0
+      let lastX = 0
+      let lastY = 0
+      let lastT = 0
+      tag.addEventListener('pointerdown', (event) => {
+        cancelAnimationFrame(s.raf)
+        tag.setPointerCapture(event.pointerId)
+        tag.setAttribute('data-held', '')
+        startX = event.clientX - s.x
+        startY = event.clientY - s.y
+        lastX = event.clientX
+        lastY = event.clientY
+        lastT = performance.now()
+      })
+      tag.addEventListener('pointermove', (event) => {
+        if (!tag.hasPointerCapture(event.pointerId)) return
+        const now = performance.now()
+        const dt = Math.max((now - lastT) / 1000, 1 / 120)
+        s.vx = (event.clientX - lastX) / dt
+        s.vy = (event.clientY - lastY) / dt
+        lastX = event.clientX
+        lastY = event.clientY
+        lastT = now
+        s.x = event.clientX - startX
+        s.y = event.clientY - startY
+        put()
+      })
+      const drop = (event: PointerEvent) => {
+        if (!tag.hasPointerCapture(event.pointerId)) return
+        tag.releasePointerCapture(event.pointerId)
+        tag.removeAttribute('data-held')
+        // Keep a fraction of the throw so it swings past home.
+        s.vx *= 0.25
+        s.vy *= 0.25
+        home()
+      }
+      tag.addEventListener('pointerup', drop)
+      tag.addEventListener('pointercancel', drop)
+    })
+  }
+
+  document.addEventListener('astro:page-load', initTags)
+</script>

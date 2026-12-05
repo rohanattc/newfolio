@@ -5,7 +5,7 @@ import { Icon } from 'astro-icon/components'
 <button
   type="button"
   data-theme-toggle
-  class="btn btn-outline inline-flex size-9 flex-shrink-0 !px-0 sm:size-10"
+  class="icon-btn border border-[hsl(var(--input)/0.5)]"
   aria-label="Switch to dark theme"
   aria-pressed="false"
   title="Toggle theme"
@@ -20,19 +20,25 @@ import { Icon } from 'astro-icon/components'
   let running: ViewTransition | null = null
 
   function initThemeToggle() {
-    const button = document.querySelector<HTMLButtonElement>(
-      '[data-theme-toggle]',
-    )
-    if (!button) return
+    document
+      .querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')
+      .forEach(bindToggle)
+  }
+
+  function bindToggle(button: HTMLButtonElement) {
+    if (button.dataset.bound) return
+    button.dataset.bound = 'true'
     const root = document.documentElement
 
     const sync = () => {
       const dark = root.classList.contains('dark')
-      button.setAttribute('aria-pressed', String(dark))
-      button.setAttribute(
-        'aria-label',
-        dark ? 'Switch to light theme' : 'Switch to dark theme',
-      )
+      document.querySelectorAll('[data-theme-toggle]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(dark))
+        b.setAttribute(
+          'aria-label',
+          dark ? 'Switch to light theme' : 'Switch to dark theme',
+        )
+      })
     }
     sync()
 

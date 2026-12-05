@@ -1,44 +1,378 @@
 ---
 import Container from '@/components/Container.astro'
-import PageBand from '@/components/PageBand.astro'
-import WorkRow from '@/components/WorkRow.astro'
+import Doodle from '@/components/Doodle.astro'
+import SketchWindow from '@/components/SketchWindow.astro'
+import { PROFILE } from '@/consts'
 import Layout from '@/layouts/Layout.astro'
-import { getWorks } from '@/lib/works'
+import { PORTRAIT, SHAPES } from '@/lib/doodles/shapes'
+import { getCollection, render } from 'astro:content'
 
-const works = await getWorks()
+const entries = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order)
+const rows = await Promise.all(
+  entries.map(async (e) => ({ ...e.data, id: e.id, Content: (await render(e)).Content })),
+)
+const jobs = rows.filter((r) => r.kind === 'work')
+const school = rows.filter((r) => r.kind === 'education')
+
+const steps = [
+  {
+    title: 'Sketch the system first',
+    body: 'Before any code there is a page of boxes and arrows: where requests come in, where data lives, and what breaks first. AuthScale started as that sketch.',
+    flow: 'authscale',
+    href: '/projects/authscale',
+  },
+  {
+    title: 'Keep the pieces independent',
+    body: 'In AEGIS every safety check runs on its own and speaks one event format, so adding a check never means rewiring the rest.',
+    flow: 'aegis',
+    href: '/projects/aegis',
+  },
+  {
+    title: 'Ship it, then grow it',
+    body: 'XchangeCenter went live on EC2 inside its own VPC first. Now I am extending it with Lambda so it can absorb traffic spikes.',
+    flow: 'xchangecenter',
+    href: '/projects/xchangecenter',
+  },
+]
+
+const tools = ['AWS (EC2, S3, IAM, RDS, CloudFront)', 'Docker', 'Node.js', 'Express', 'Python', 'Java', 'SQL', 'Git']
 ---
 
 <Layout
-  title="Works"
-  description="Selected work by Rohan, SWE at TechCrafter."
+  title="About"
+  description="About Rohan: software engineer at TechCrafter, how he builds, and where he has worked."
 >
-  <PageBand title="Works" crumbs={[{ label: 'Works' }]} />
+  <Container>
+    <section
+      class="grid items-end gap-10 pt-6 sm:pt-12 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] md:gap-14 lg:grid-cols-[18rem_minmax(0,1fr)]"
+    >
+      <div class="portrait mx-auto w-48 md:mx-0 md:w-full" aria-hidden="true">
+        <Doodle shape={PORTRAIT} class="h-auto w-full" />
+        <span class="portrait-star"><Doodle shape={SHAPES.sparkleFilled} class="size-full" /></span>
+        <span class="portrait-heart"><Doodle shape={SHAPES.heartFilled} class="size-full" /></span>
+      </div>
+      <div class="max-w-[38rem]">
+        <h1 class="serif text-[2.24rem] leading-[1.02] sm:text-[2.92rem]">
+          Rohan is a software engineer
+          <span class="block text-muted-foreground">who draws the system before he builds it.</span>
+        </h1>
+        <div class="mt-6 flex flex-col gap-4 text-[1.075rem] leading-relaxed text-muted-foreground">
+          <p>
+            He works at TechCrafter in Bengaluru on machine learning projects for worker safety in
+            industrial workplaces. Most of his time goes into the backend: services, APIs and the AWS
+            infrastructure they run on.
+          </p>
+          <p>
+            He studied Computer Science at JSS Academy of Technical Education and is growing into DevOps
+            and AI-driven applications. Away from the keyboard he paints in Procreate and reads
+            mythological and fictional novels.
+          </p>
+        </div>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href={PROFILE.resume} target="_blank" rel="noopener" class="btn btn-primary">Open resume</a>
+          <a href="/easel" class="btn btn-outline">See the paintings</a>
+        </div>
+      </div>
+    </section>
+  </Container>
 
-  <Container class="flex flex-col gap-8 pt-8 sm:pt-10">
-    <div class="flex max-w-[65ch] flex-col gap-4 text-lg leading-relaxed">
-      <p>
-        Below are some of the projects that helped me outskill myself a little
-        more every day. Each one taught me something I did not know when I
-        started it.
-      </p>
-    </div>
+  <section class="mt-28 sm:mt-40" aria-labelledby="how-title">
+    <Container>
+      <h2 id="how-title" class="serif inked text-[1.89rem] leading-tight sm:text-[2.41rem]">How I build</h2>
+      <div class="story mt-8 sm:mt-12" data-story>
+        <ol class="story-list">
+          {
+            steps.map((s, i) => (
+              <li class="story-item" data-story-item={i} aria-current={i === 0 ? 'step' : undefined}>
+                <h3 class="serif text-[1.42rem] leading-tight">{s.title}</h3>
+                <p class="story-body mt-2 max-w-[36ch] text-muted-foreground">{s.body}</p>
+                <a href={s.href} class="ink-link story-link mt-3 inline-block text-sm font-medium">
+                  Read the write-up
+                </a>
+                <div class="story-visual story-visual-inline" aria-hidden="true">
+                  <SketchWindow id={s.flow} />
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="story-stage" aria-hidden="true">
+          {
+            steps.map((s, i) => (
+              <div class="story-panel" data-story-panel={i}>
+                <div class="story-visual">
+                  <SketchWindow id={s.flow} class="story-window" />
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </Container>
+  </section>
 
-    <section class="panel overflow-hidden" aria-labelledby="all-works">
-      <header
-        class="flex items-baseline justify-between gap-4 border-b px-4 py-4 sm:px-5"
-      >
-        <h2 id="all-works" class="panel-title">All works</h2>
-        <span class="meta">{works.length} {works.length === 1 ? 'project' : 'projects'}</span>
-      </header>
-      <ul class="divide-y">
+  <section class="mt-28 sm:mt-40" aria-labelledby="work-history">
+    <Container>
+      <div class="max-w-3xl">
+      <h2 id="work-history" class="serif inked text-[1.89rem] leading-tight sm:text-[2.41rem]">
+        Where I've worked
+      </h2>
+      <div class="mt-6 border-t">
         {
-          works.map((work) => (
-            <li>
-              <WorkRow work={work} full />
-            </li>
+          jobs.map((r, i) => (
+            <details class="xp" open={i === 0}>
+              <summary>
+                <span class="min-w-0">
+                  <span class="block text-[1.05rem] font-semibold">{r.org}</span>
+                  <span class="block text-sm text-muted-foreground">{r.role}</span>
+                </span>
+                <span class="meta whitespace-nowrap">{r.when}</span>
+                <span class="xp-plus" aria-hidden="true" />
+              </summary>
+              <div class="xp-body prose max-w-none text-muted-foreground prose-p:my-0 prose-ul:my-0 prose-li:my-1">
+                <r.Content />
+              </div>
+            </details>
+          ))
+        }
+      </div>
+
+      <h2 class="serif inked mt-20 text-[1.63rem] leading-tight sm:text-[1.89rem]">School</h2>
+      <div class="mt-5 border-t">
+        {
+          school.map((r) => (
+            <details class="xp">
+              <summary>
+                <span class="min-w-0">
+                  <span class="block text-[1.05rem] font-semibold">{r.org}</span>
+                  <span class="block text-sm text-muted-foreground">{r.role}</span>
+                </span>
+                <span class="meta whitespace-nowrap">{r.when}</span>
+                <span class="xp-plus" aria-hidden="true" />
+              </summary>
+              <div class="xp-body prose max-w-none text-muted-foreground prose-p:my-0">
+                <r.Content />
+              </div>
+            </details>
+          ))
+        }
+      </div>
+
+      <h2 class="serif inked mt-20 text-[1.63rem] leading-tight sm:text-[1.89rem]">Tools I reach for</h2>
+      <ul class="mt-5 flex flex-wrap gap-2">
+        {
+          tools.map((t) => (
+            <li class="rounded-full border border-[hsl(var(--input)/0.6)] px-4 py-1.5 text-sm">{t}</li>
           ))
         }
       </ul>
-    </section>
-  </Container>
+      </div>
+    </Container>
+  </section>
 </Layout>
+
+<style>
+  .portrait {
+    position: relative;
+  }
+  .portrait-star,
+  .portrait-heart {
+    position: absolute;
+    display: block;
+  }
+  .portrait-star {
+    width: 18%;
+    aspect-ratio: 1;
+    left: -4%;
+    top: 14%;
+    transform: rotate(-10deg);
+  }
+  .portrait-heart {
+    width: 11%;
+    aspect-ratio: 1;
+    left: 10%;
+    top: 2%;
+    transform: rotate(12deg);
+  }
+
+  /* How I build: a sticky numbered list beside a stage of sketches on wide screens,
+     stacked cards with their sketch inline on narrow screens. */
+  .story-list {
+    display: grid;
+    gap: 1rem;
+  }
+  .story-item {
+    position: relative;
+    min-width: 0;
+    padding: 1.5rem 1.25rem 1.25rem;
+    border-radius: 20px;
+    border: 1px dashed hsl(var(--input) / 0.55);
+    background: hsl(var(--card));
+  }
+  .story-visual {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    overflow: hidden;
+    margin-top: 1.25rem;
+    padding: 2.25rem 1rem;
+    border-radius: 16px;
+    background:
+      radial-gradient(hsl(var(--doodle-ink) / 0.13) 1px, transparent 1.4px) 0 0 / 16px 16px,
+      hsl(var(--secondary));
+  }
+  .story-stage {
+    display: none;
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .story-list {
+      grid-template-columns: 1fr 1fr;
+    }
+    .story-item:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 1024px) {
+    .story {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 4rem;
+    }
+    .story-list {
+      position: sticky;
+      top: 24vh;
+      align-self: start;
+      gap: 2.25rem;
+    }
+    .story-item {
+      padding: 0 0 0 1.5rem;
+      border: 0;
+      border-radius: 0;
+      background: none;
+    }
+    .story-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.2rem;
+      bottom: 0.2rem;
+      width: 1px;
+      background: hsl(var(--border));
+      transition: background-color var(--dur-base);
+    }
+    .story-item[aria-current]::before {
+      width: 2px;
+      background: hsl(var(--foreground));
+    }
+    .story-item h3 {
+      transition: color 400ms var(--ease-out-expo);
+    }
+    .story-item:not([aria-current]) h3 {
+      color: hsl(var(--muted-foreground));
+    }
+    .story-visual-inline {
+      display: none;
+    }
+    .story-stage {
+      display: block;
+    }
+    .story-panel {
+      min-height: 70vh;
+      display: grid;
+      align-items: center;
+    }
+    .story-panel .story-visual {
+      margin: 0;
+      padding: 7rem 2rem;
+    }
+    .story-panel :global(.story-window) {
+      zoom: 1.35;
+    }
+  }
+
+  /* Experience rows: a + turns into a x as the row opens */
+  .xp {
+    border-bottom: 1px solid hsl(var(--border));
+    interpolate-size: allow-keywords;
+  }
+  .xp summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 0.25rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  .xp summary::-webkit-details-marker {
+    display: none;
+  }
+  .xp-plus {
+    position: relative;
+    width: 1.1rem;
+    height: 1.1rem;
+    transition: transform 450ms var(--ease-spring-out);
+  }
+  .xp-plus::before,
+  .xp-plus::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 100%;
+    height: 1.75px;
+    border-radius: 2px;
+    background: currentColor;
+    transform: translate(-50%, -50%);
+  }
+  .xp-plus::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  .xp[open] .xp-plus {
+    transform: rotate(135deg);
+  }
+  .xp::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 500ms var(--ease-out-expo),
+      content-visibility 500ms allow-discrete;
+  }
+  .xp[open]::details-content {
+    block-size: auto;
+  }
+  .xp-body {
+    padding: 0 2.5rem 1.5rem 0.25rem;
+  }
+  @media (hover: hover) {
+    .xp:not([open]) summary:hover .xp-plus {
+      transform: rotate(90deg);
+    }
+  }
+</style>
+
+<script>
+  // Wide screens: the step whose sketch sits in the middle of the viewport lights up.
+  function initStory() {
+    const story = document.querySelector<HTMLElement>('[data-story]')
+    if (!story || story.dataset.bound) return
+    story.dataset.bound = 'true'
+    const items = [...story.querySelectorAll<HTMLElement>('[data-story-item]')]
+    const panels = [...story.querySelectorAll<HTMLElement>('[data-story-panel]')]
+    const set = (n: number) =>
+      items.forEach((item, i) => {
+        if (i === n) item.setAttribute('aria-current', 'step')
+        else item.removeAttribute('aria-current')
+      })
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) set(Number((e.target as HTMLElement).dataset.storyPanel))
+        })
+      },
+      { rootMargin: '-45% 0px -45% 0px' },
+    )
+    panels.forEach((p) => io.observe(p))
+  }
+  document.addEventListener('astro:page-load', initStory)
+</script>

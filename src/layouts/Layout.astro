@@ -2,6 +2,7 @@
 import Footer from '@/components/Footer.astro'
 import Head from '@/components/Head.astro'
 import BackToTop from '@/components/BackToTop.astro'
+import FloatingCta from '@/components/FloatingCta.astro'
 import Header from '@/components/Header.astro'
 import { SITE } from '@/consts'
 
@@ -49,5 +50,32 @@ const { title, description, image, imageAlt, jsonLd, bare = false } = Astro.prop
       {bare ? <div class="easel-footer md:hidden"><Footer /></div> : <Footer />}
     </div>
     {!bare && <BackToTop />}
+    {!bare && <FloatingCta />}
+    <script>
+      // Scroll reveal for [data-rise] blocks. Content stays visible without JS or with reduced motion.
+      function initRise() {
+        const root = document.documentElement
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        const items = document.querySelectorAll<HTMLElement>('[data-rise]')
+        if (!items.length || !('IntersectionObserver' in window)) return
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return
+              entry.target.setAttribute('data-shown', '')
+              io.unobserve(entry.target)
+            })
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        )
+        // Anything already on screen shows at once; the rest waits for scroll.
+        items.forEach((el) => {
+          if (el.getBoundingClientRect().top < window.innerHeight * 0.92) el.setAttribute('data-shown', '')
+          else io.observe(el)
+        })
+        root.setAttribute('data-reveal', '')
+      }
+      document.addEventListener('astro:page-load', initRise)
+    </script>
   </body>
 </html>

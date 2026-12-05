@@ -1,390 +1,314 @@
 ---
 name: rohandev
-description: A personal portfolio built as a hiring-pipeline candidate record. Cobalt band, hairline panels, one moving stage rail.
+description: A sketchbook that ships. Warm paper, espresso ink, one cobalt accent, and hand-drawn doodles that share a single round line.
 colors:
-  paper: "hsl(222 43% 97%)"
-  ink: "hsl(228 40% 9%)"
-  card: "hsl(0 0% 100%)"
-  cobalt-band: "hsl(232 91% 55%)"
-  cobalt-mute: "hsl(232 100% 92%)"
-  cobalt-link: "hsl(232 91% 55%)"
-  cobalt-wash: "hsl(232 100% 96%)"
-  cobalt-wash-ink: "hsl(232 80% 36%)"
-  stage-amber: "hsl(44 100% 82%)"
-  stage-amber-ink: "hsl(36 100% 16%)"
-  advance-green: "hsl(158 84% 26%)"
-  advance-green-hover: "hsl(158 84% 22%)"
-  fog: "hsl(222 33% 92%)"
-  fog-soft: "hsl(222 33% 94%)"
-  slate-text: "hsl(226 22% 32%)"
-  hairline: "hsl(222 26% 86%)"
-  hairline-strong: "hsl(222 16% 58%)"
+  paper: "hsl(38 48% 95.5%)"
+  paper-card: "hsl(40 52% 98.5%)"
+  espresso-ink: "hsl(26 28% 9%)"
+  warm-gray: "hsl(30 7% 40%)"
+  linen: "hsl(35 32% 90%)"
+  hairline: "hsl(33 22% 83%)"
+  pencil: "hsl(30 8% 56%)"
+  cobalt: "hsl(232 91% 55%)"
+  on-cobalt: "hsl(0 0% 100%)"
+  espresso: "hsl(24 36% 12%)"
+  espresso-cream: "hsl(40 42% 94%)"
+  espresso-mute: "hsl(36 18% 70%)"
+  espresso-link: "hsl(230 100% 84%)"
+  doodle-sky: "hsl(208 72% 74%)"
+  doodle-leaf: "hsl(96 42% 60%)"
+  doodle-tomato: "hsl(9 80% 57%)"
+  doodle-butter: "hsl(44 96% 68%)"
   error-red: "hsl(0 72% 42%)"
-  night-ground: "hsl(228 32% 7%)"
-  night-ink: "hsl(222 30% 94%)"
-  night-card: "hsl(228 28% 10.5%)"
-  night-band: "hsl(232 76% 41%)"
-  periwinkle-link: "hsl(231 100% 76%)"
-  night-fog: "hsl(228 22% 17%)"
-  night-fog-soft: "hsl(228 22% 14%)"
-  night-slate-text: "hsl(224 16% 68%)"
-  night-wash: "hsl(230 34% 19%)"
-  night-wash-ink: "hsl(230 100% 84%)"
-  night-amber: "hsl(38 55% 20%)"
-  night-advance-green: "hsl(158 72% 28%)"
-  night-hairline: "hsl(228 20% 20%)"
-  night-hairline-strong: "hsl(228 14% 45%)"
-  night-error-red: "hsl(0 72% 55%)"
+  night-ground: "hsl(24 26% 7%)"
+  night-card: "hsl(24 22% 10%)"
+  night-ink: "hsl(38 36% 91%)"
+  night-warm-gray: "hsl(34 12% 66%)"
+  night-hairline: "hsl(26 14% 19%)"
+  night-cobalt: "hsl(230 100% 79%)"
 typography:
-  display-name:
-    fontFamily: "Instrument Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "6rem"
-    fontWeight: 800
-    lineHeight: 0.9
-    letterSpacing: "-0.025em"
-  page-title:
-    fontFamily: "Instrument Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "3rem"
-    fontWeight: 800
-    lineHeight: 1.02
-    letterSpacing: "-0.025em"
-  wordmark:
-    fontFamily: "Instrument Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.25rem"
-    fontWeight: 700
-    lineHeight: 1.75rem
-    letterSpacing: "-0.025em"
-  panel-title:
-    fontFamily: "Instrument Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.125rem"
-    fontWeight: 600
-    lineHeight: 1.25
-    letterSpacing: "-0.025em"
+  display:
+    fontFamily: "Gambetta, ui-serif, Georgia, serif"
+    fontSize: "clamp(3.4rem, 8vw, 6rem)"
+    fontWeight: 400
+    lineHeight: 0.95
+    letterSpacing: "-0.015em"
+  headline:
+    fontFamily: "Gambetta, ui-serif, Georgia, serif"
+    fontSize: "clamp(2.1rem, 4vw, 2.8rem)"
+    fontWeight: 400
+    lineHeight: 1.05
+    letterSpacing: "-0.015em"
+  greeting:
+    fontFamily: "Gambetta, ui-serif, Georgia, serif"
+    fontSize: "clamp(1.8rem, 1.15rem + 2.1vw, 2.85rem)"
+    fontWeight: 400
+    lineHeight: 1.08
+    letterSpacing: "-0.02em"
+  title:
+    fontFamily: "Gambetta, ui-serif, Georgia, serif"
+    fontSize: "1.6rem"
+    fontWeight: 400
+    lineHeight: 1.12
+    letterSpacing: "-0.015em"
   body:
     fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.875rem"
-    fontWeight: 400
-    lineHeight: 1.25rem
-    fontFeature: "'ss01', 'cv11'"
-  lead:
-    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.125rem"
+    fontSize: "1.075rem"
     fontWeight: 400
     lineHeight: 1.625
+    fontFeature: "'ss01', 'cv11'"
   label:
-    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.75rem"
-    fontWeight: 500
-    lineHeight: 1.25rem
-  button:
     fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 600
-    lineHeight: 1.25rem
+    lineHeight: 1
   meta:
     fontFamily: "JetBrains Mono, ui-monospace, monospace"
     fontSize: "0.75rem"
     fontWeight: 400
     lineHeight: 1rem
-    fontFeature: "tabular-nums"
+    fontFeature: "'tnum'"
 rounded:
-  sm: "4px"
-  md: "6px"
-  lg: "8px"
-  full: "9999px"
+  input: "12px"
+  sketch: "14px"
+  tile: "16px"
+  sheet: "20px"
+  photo: "22px"
+  cover: "26px"
+  pill: "999px"
 spacing:
-  xs: "8px"
-  sm: "12px"
-  md: "16px"
-  lg: "20px"
-  xl: "32px"
   gutter: "16px"
-  gutter-wide: "24px"
-  container: "1152px"
-  header-height: "56px"
+  gutter-sm: "24px"
+  container: "72rem"
+  prose: "42rem"
+  section: "7rem"
+  section-sm: "10rem"
 components:
-  candidate-band:
-    backgroundColor: "{colors.cobalt-band}"
-    textColor: "{colors.card}"
-    padding: "56px 24px 32px"
-  page-band:
-    backgroundColor: "{colors.cobalt-band}"
-    textColor: "{colors.card}"
-    padding: "28px 24px 32px"
-  header:
-    backgroundColor: "{colors.card}"
-    textColor: "{colors.ink}"
-    height: "56px"
-  panel:
-    backgroundColor: "{colors.card}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.lg}"
-    padding: "20px"
-  row-link:
-    backgroundColor: "{colors.card}"
-    textColor: "{colors.ink}"
-    padding: "16px"
-  row-link-hover:
-    backgroundColor: "{colors.cobalt-wash}"
-  button-light:
-    backgroundColor: "#ffffff"
-    textColor: "{colors.cobalt-band}"
-    typography: "{typography.button}"
-    rounded: "{rounded.md}"
-    height: "48px"
-    padding: "0 20px"
-  button-light-hover:
-    backgroundColor: "{colors.cobalt-mute}"
-  button-advance:
-    backgroundColor: "{colors.advance-green}"
-    textColor: "{colors.card}"
-    typography: "{typography.button}"
-    rounded: "{rounded.md}"
-    height: "48px"
-    padding: "0 20px"
-  button-advance-hover:
-    backgroundColor: "{colors.advance-green-hover}"
-  button-outline:
-    backgroundColor: "{colors.card}"
-    textColor: "{colors.ink}"
-    typography: "{typography.button}"
-    rounded: "{rounded.md}"
-    height: "40px"
-    padding: "0 16px"
-  button-outline-hover:
-    backgroundColor: "{colors.cobalt-wash}"
-  button-icon:
-    backgroundColor: "{colors.card}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
-    size: "40px"
   button-primary:
-    backgroundColor: "{colors.cobalt-link}"
-    textColor: "{colors.card}"
-    typography: "{typography.button}"
-    rounded: "{rounded.md}"
-    height: "40px"
-    padding: "8px 16px"
-  chip:
-    backgroundColor: "{colors.fog}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.espresso-ink}"
+    textColor: "{colors.paper}"
     typography: "{typography.label}"
-    rounded: "{rounded.sm}"
-    padding: "2px 8px"
-  chip-amber:
-    backgroundColor: "{colors.stage-amber}"
-    textColor: "{colors.stage-amber-ink}"
-  chip-cobalt:
-    backgroundColor: "{colors.cobalt-wash}"
-    textColor: "{colors.cobalt-wash-ink}"
-  monogram-tile:
-    backgroundColor: "#ffffff"
-    textColor: "{colors.cobalt-band}"
-    rounded: "{rounded.lg}"
-    width: "116px"
-    height: "80px"
-  stack-tile:
+    rounded: "{rounded.pill}"
+    padding: "0 20px"
+    height: "44px"
+  button-primary-hover:
+    backgroundColor: "{colors.cobalt}"
+    textColor: "{colors.on-cobalt}"
+  button-outline:
+    backgroundColor: "transparent"
+    textColor: "{colors.espresso-ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "0 20px"
+    height: "44px"
+  button-outline-hover:
+    backgroundColor: "{colors.linen}"
+  button-cream:
+    backgroundColor: "{colors.espresso-cream}"
+    textColor: "{colors.espresso}"
+    rounded: "{rounded.pill}"
+    height: "44px"
+  icon-button:
+    textColor: "{colors.espresso-ink}"
+    rounded: "{rounded.pill}"
+    size: "40px"
+  icon-button-hover:
+    backgroundColor: "{colors.linen}"
+  sheet-card:
+    backgroundColor: "{colors.paper-card}"
+    rounded: "{rounded.sheet}"
+    padding: "40px"
+  work-card-photo:
+    backgroundColor: "{colors.linen}"
+    rounded: "{rounded.photo}"
+  case-pill:
+    backgroundColor: "{colors.espresso}"
+    textColor: "{colors.espresso-cream}"
+    rounded: "{rounded.pill}"
+    padding: "9px 15px"
+  sketch-window:
+    backgroundColor: "{colors.paper-card}"
+    textColor: "{colors.espresso-ink}"
+    rounded: "{rounded.sketch}"
+    padding: "9px 13px 14px"
+  input-field:
     backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
-    padding: "14px 4px"
+    textColor: "{colors.espresso-ink}"
+    rounded: "{rounded.input}"
+    padding: "0 12px"
+    height: "44px"
+  footer:
+    backgroundColor: "{colors.espresso}"
+    textColor: "{colors.espresso-cream}"
+  footer-tag:
+    backgroundColor: "{colors.espresso}"
+    textColor: "{colors.espresso-cream}"
+    rounded: "{rounded.pill}"
+    padding: "7px 16px"
 ---
 
 # Design System: rohandev
 
 ## Overview
 
-**Creative North Star: "The Candidate Record"**
+**Creative North Star: "The Sketchbook That Ships"**
 
-The site is Rohan's profile inside a recruiter's own applicant-tracking tool: a cobalt band carrying the name and the pipeline rail, then hairline-bordered panels of dense rows and key-value data on cool paper. It reads as working software, not a brochure. Panels, rows, chips and a stage stepper do the work that hero art and card grids do elsewhere. The one authored moment is the rail: "Advance to interview" slides the stage marker from Screening to Interview, then opens a prefilled email.
+The site reads like Rohan's own drawing pad. A warm paper ground carries espresso ink; the greeting is set in a soft serif and ringed by small hand-drawn doodles (stars, servers, plants, a cat, a guy with a laptop on a horizon line), and the work arrives as big rounded photographs with a little paper window pinned to each, holding a drawn sketch of the system. Everything that is drawn shares one round ink line, so a doodle, a nav icon and an arrow inside a project diagram look like they came from the same pen.
 
-Density is moderate and data-first. Structure comes from 1px hairlines and background tone, not from shadow or decoration. Colour is disciplined: cobalt owns the band and the stage rail, signal green means advance, amber means the current stage or a status, and everything else is paper and ink. Two themes ship (light and dark) and follow the same anatomy; dark is an ink-navy ground tinted toward the cobalt hue, never pure black.
+Density is low and the pace is generous: large serif statements, short paragraphs of grotesk, wide gaps between sections. Colour is restrained everywhere except inside the drawings, where four soft fills (sky, leaf, tomato, butter) wash in slightly off the line like a quick brush pass. Cobalt is the only accent and it only means "you can act here": links, focus, the current page. The footer is a curved espresso field that closes every page with a large serif invitation and pills you can pick up and throw.
+
+The world explicitly replaces the earlier candidate-record look (cobalt band, hairline panels, stage rail) and the older black bento with pixel fonts; none of those devices return.
 
 **Key Characteristics:**
-- Full-width cobalt band on every page (profile band on the home page, a shorter page band with breadcrumb elsewhere) above a paper ground.
-- Hairline-bordered panels with a barely-there shadow; rows separated by dividers, not cards inside cards.
-- Instrument Sans for the name and headings, Hanken Grotesk for UI, JetBrains Mono only for dates, counts and addresses.
-- One signature component (the four-stage rail) and two authored motion moments: the rail, and the theme reveal from the toggle. Everything else that moves is small feedback.
-- Monochrome icons throughout; the Stack grid uses currentColor glyphs, never brand colours.
-- Identity is a name, not a logo: the header carries only the "rohandev" wordmark. The one mark is a white "R" tile beside the name in the profile band, echoed as the favicon and on the share cards.
+- Warm paper ground, espresso ink; the dark theme inverts to an espresso ground with paper ink.
+- One round ink line for every drawn thing; four soft doodle fills live only inside drawings.
+- Gambetta speaks; Hanken Grotesk works; JetBrains Mono only stamps dates, meta and sketch filenames.
+- Photographs are large, rounded and warm-graded; a paper sketch window floats on them.
+- Controls are pills that squash when pressed.
+- Cobalt is the single accent for links, focus and the active nav state.
 
 ## Colors
 
-A cool paper-and-ink palette with one saturated cobalt, one signal green and one amber. HSL triples in `src/styles/global.css` are the source of truth; the values above are those triples.
+A paper-and-espresso palette with one cobalt accent and four doodle fills that never leave the drawings.
 
 ### Primary
-- **Cobalt Band** (hsl(232 91% 55%)): the band background on every page and the cobalt link, active-tab and selected-state hue in light theme. In dark, the band deepens to **Night Band** (hsl(232 76% 41%)) and text/selected state lifts to **Periwinkle Link** (hsl(231 100% 76%)), because saturated cobalt fails as text on the navy ground. The band token and the link token are separate variables that coincide in light and diverge in dark.
-- **Cobalt Mute** (hsl(232 100% 92%)): secondary text on the band (subtitles, breadcrumbs, inactive stage labels) and the Resume button hover. The Resume button's own text takes the band token (`--band`), so it follows the band in both themes.
-- **Cobalt Wash** (hsl(232 100% 96%)) with **Cobalt Wash Ink** (hsl(232 80% 36%)): row hover, outline-button hover, the cobalt chip. Dark equivalents are Night Wash and Night Wash Ink.
+- **Cobalt Ink** (cobalt; night-cobalt in dark): links (drawn under with a faint cobalt scribble), the focus ring, text selection, the hand-drawn underline under the current nav item, and the hover state of the espresso pill. In dark it lifts to a soft periwinkle so it holds AA on the espresso ground.
 
 ### Secondary
-- **Advance Green** (hsl(158 84% 26%)): the Advance button; also added lines in code diffs. Deepens on hover to hsl(158 84% 22%). Dark uses hsl(158 72% 28%) with white text.
+- **Espresso Field** (espresso): the footer, the case-study pill on photos, and the cream-on-espresso pills. Its own text set is **Espresso Cream** (espresso-cream) for type, **Espresso Mute** (espresso-mute) for secondary copy and mono meta, and **Pale Cobalt** (espresso-link) for links on the field.
 
 ### Tertiary
-- **Stage Amber** (hsl(44 100% 82%)) with **Stage Amber Ink** (hsl(36 100% 16%)): the current-stage segment and label on the rail (amber text directly on the band), and the "Open to projects" status chip (in the Details panel). The stage pair is theme-invariant because it sits on the band. The chip variant of amber inverts in dark (Night Amber, hsl(38 55% 20%), with amber text).
+- **Sky** (doodle-sky), **Leaf** (doodle-leaf), **Tomato** (doodle-tomato), **Butter** (doodle-butter): fills inside doodles, the footer stamp's star, the first step of a sketch window, and the key node of a project diagram. Each has a dimmer dark-theme value in `.dark`. Butter is the most used; it marks the starting point in sketches and diagrams.
 
 ### Neutral
-- **Paper** (hsl(222 43% 97%)): page ground. **Card** (white) lifts panels, header and footer above it. Dark: Night Ground (hsl(228 32% 7%)) and Night Card (hsl(228 28% 10.5%)).
-- **Ink** (hsl(228 40% 9%)): body and heading text. Dark: Night Ink (hsl(222 30% 94%)).
-- **Slate Text** (hsl(226 22% 32%)): descriptions and inactive nav. Dark: hsl(224 16% 68%).
-- **Fog** (hsl(222 33% 92%)) and **Fog Soft** (hsl(222 33% 94%)): chip fill, inline-code fill, empty contribution cells.
-- **Hairline** (hsl(222 26% 86%)) and **Hairline Strong** (hsl(222 16% 58%), the `--input` token; dark hsl(228 14% 45%)): every 1px border and divider; the strong one for control outlines (raised to reach 3:1 against the surface), scrollbar thumbs, and prose bullets.
-- **Error Red** (hsl(0 72% 42%)): destructive only; barely used.
+- **Paper** (paper): the page ground in light.
+- **Paper Card** (paper-card): dashed sheets, the dialog, the sketch window.
+- **Espresso Ink** (espresso-ink): all body and heading type in light; also the doodle line colour and the primary pill fill.
+- **Warm Gray** (warm-gray): the second line of two-tone headlines, captions, supporting copy, inactive nav.
+- **Linen** (linen): image placeholders, hover fills for outline and icon buttons, the dotted backdrop behind About's sketches.
+- **Hairline** (hairline): rules between accordion rows and above meta lists.
+- **Pencil** (pencil): input strokes, the dashed sheet border (at 55%), outline pill borders (at 60 to 70%), the scrollbar thumb.
+- **Night ground, card, ink, warm gray, hairline**: the dark-theme counterparts; the espresso field becomes the ground and paper becomes the ink.
 
 ### Named Rules
-**The Band Stays Cobalt Rule.** The band and everything sitting on it (stage rail, amber stage marker, white Resume button) do not change hue between themes. Only the cobalt used as text or selected state lifts to periwinkle in dark.
+**The One Accent Rule.** Cobalt means "act here" and nothing else: links, focus, selection, the current page. It never fills a section, a card, or a decorative shape.
 
-**The Signal Rule.** Green means advance or live; amber means the current stage or a status. Neither is decoration. Do not introduce a fourth signal colour.
+**The Fills Stay Inside The Lines Rule.** Sky, leaf, tomato and butter appear only inside drawn things (doodles, the stamp, sketch steps, diagram key nodes). They are never text colours, button fills, or section backgrounds.
 
-**The Tinted Night Rule.** Dark surfaces are tinted toward hue 228-232. Pure black and pure white are not used for ground or text in dark.
+**The Warm Grade Rule.** Every project photograph gets a warm multiply grade (hsl(32 70% 52% / 0.14) in light; a flat hsl(24 40% 6% / 0.28) wash in dark) so stock photos sit inside the paper palette.
 
 ## Typography
 
-**Display Font:** Instrument Sans (variable, 400-700, with system sans fallback)
-**Body Font:** Hanken Grotesk (variable, 100-900, stylistic sets ss01 and cv11 on)
-**Label/Mono Font:** JetBrains Mono (variable), with tabular figures
+**Display Font:** Gambetta, roman and italic (with ui-serif, Georgia)
+**Body Font:** Hanken Grotesk, variable (with the system sans stack), features ss01 and cv11 on
+**Label/Mono Font:** JetBrains Mono, variable (with the system mono stack)
 
-**Character:** Instrument Sans gives the name and headings a clean, refined grotesque voice; Hanken keeps UI text neutral and legible; the mono is reserved for the record's data.
+**Character:** A soft, slightly literary serif carries every statement and caption, always at weight 400; a clean warm grotesk does the work underneath. Mono is a rubber stamp, not a voice. Instrument Sans ships only for the visitor-card canvas and is never used in page type.
 
 ### Hierarchy
-- **Display name** (800, 3.75rem below sm, 6rem from sm, line-height 0.9, tracking -0.025em): the candidate name in the profile band only.
-- **Page title** (800, 2.25rem then 3rem, line-height 1.02, balanced wrap): the h1 in the page band on Works, blog and taxonomy pages. Sits on the band in white.
-- **Wordmark** (700, 1.25rem): "rohandev" in the header.
-- **Panel title / row title** (600, 1.125rem, tight leading, tracking -0.025em): panel headings and each row's title, in Instrument Sans. Row titles turn cobalt-link on hover.
-- **Lead** (400, 1.125rem, 1.625 line-height, max 65ch): the intro copy on Works.
-- **Body** (400, 0.875rem/1.25rem): row descriptions (max 68ch), details values, footer text. Slate Text for secondary copy.
-- **Label** (500, 0.75rem/1.25rem): chips and tags. Title case as authored, no uppercase, no letter-spacing.
-- **Meta** (mono, 0.75rem, tabular numerals): dates, reading time, counts, repository addresses, breadcrumbs, "N items".
-- **Caption** (Hanken 400, 0.75rem, Slate Text): plain-language notes such as "Opens on Google Drive" and "Read the write-up on this site". Sans, not mono; mono is for data.
-- **Article prose**: Tailwind Typography with all prose colours mapped to the theme tokens. Blog posts use `prose-lg` (18px body) in a centred column of `min(40rem, 100%)`, which sets about 77 characters per line; project write-ups on the Works page use default `prose` capped at 68ch inside the project panel. Headings in Instrument Sans, links in the link hue with a 40%-opacity underline that firms on hover.
+- **Display** (400, 3.4rem to 6rem, 0.95): project page titles; the footer closer and the 404 title sit in the same register (2.9rem to 4.5rem, 0.98 to 1).
+- **Headline** (400, 2.1rem to 2.8rem, 1.05 to 1.1): section headings, with the drawn underline beneath; About's opening statement sits just above it (2.6rem to 3.4rem, 1.02).
+- **Greeting** (400, clamp 1.8rem to 2.85rem, 1.08, -0.02em): the home greeting only; three centred lines, first in ink, the rest in warm gray.
+- **Title** (400, 1.45rem to 1.65rem, 1.12): work card captions, How I build steps, Keep reading captions, the 404 link rows (1.8rem).
+- **Body** (400, 1rem to 1.075rem, 1.625): supporting paragraphs in warm gray, held to 36 to 40ch beside drawings and to a 42rem column in project write-ups (prose-lg from 640px).
+- **Label** (600, 0.875rem): pill text, accordion org names (1.05rem), link text such as "View the easel".
+- **Meta** (400 mono, 0.75rem, tabular numerals): dates in the experience accordion, the footer copyright and link-column labels, and the sketch window filename (0.66rem).
 
 ### Named Rules
+**The Two-Ink Headline Rule.** Big serif statements are split in two tones: the lead phrase in ink, the rest in warm gray (or the reverse, with the ink phrase in italic). Hierarchy happens inside the headline instead of through extra labels or size jumps.
 
-**The Even Breaks Rule.** Headings use `text-wrap: balance` and running text `text-wrap: pretty` (global base rules), so no heading ends on a lone word and narrow phone layouts avoid orphans.
+**The Italic Turn Rule.** Italic Gambetta marks the turned phrase or the current thing: the emphasised half of a headline, the active link in the phone menu, a hovered 404 row. It is never used for body text.
 
-**The Data Is Mono Rule.** Only dates, IDs, counts, addresses and breadcrumbs use the mono face. Names, titles and sentences never do.
-
-**The Two-Voice Rule.** Instrument Sans is for names and headings, Hanken for everything else. No third proportional face.
+**The Mono Is A Stamp Rule.** JetBrains Mono is for dates, meta and sketch filenames only. It never sets a headline, a button, or a label above a headline.
 
 ## Layout
 
-A single centred container, 1152px max (max-w-6xl), 16px gutters that widen to 24px from sm. The sticky header is 56px tall. Below a full-bleed band, home is a two-column grid at lg: a fluid main column (Work samples, Writing, Activity) and a fixed 20rem aside (Details, Stack, Claim Yours); it collapses to one column below lg. The home page shows at most two works and one post (`SITE.NUM_WORKS_ON_HOMEPAGE`, `NUM_POSTS_ON_HOMEPAGE`). From lg the two columns are equal height and the last panel in each stretches so the bottoms of Activity and Claim Yours align exactly: the Claim button sits at the bottom of its panel, the Stack panel keeps its natural height (no blank space under it), and the heatmap cells stay near square. Spacing rhythm is 32px between panels, 16px vertical / 16-20px horizontal padding in rows, and 20px inside panels. The band's top padding is 40px on mobile and 56px from sm; the stage rail closes the band with 32px of bottom padding (40px from sm). The first rows of Work samples must begin above the fold on desktop.
+A centred single column inside a 72rem container (16px gutters, 24px from 640px, notch-safe in landscape). The hero field widens to 76rem and fills most of the first screen (clamp 560px to 720px tall), with doodles placed by percentage and a separate arrangement on phones; the greeting sits centred at about 45% height and a horizon line spans the field near the bottom. The top edge of the first work photos peeks above the fold.
 
-Phone rules: article text is 16px with 1.65 leading and tighter list gaps below sm (18px from sm); "On this page" starts collapsed below 640px; home Work rows show three tags plus a "+N" chip below sm; touch devices get a pressed state (`:active`) on rows and buttons because hover is gated, and a soft blue tap highlight; the page uses `viewport-fit=cover`, so the container, footer, back-to-top button and dialog respect the safe-area insets. The tab counts in the header hide below sm; tabs shrink their padding rather than wrap. Text measure is capped at 65-68ch. Stack is one row of three tiles at every width. Scroll padding is 5rem to clear the sticky header. Blog posts sit in a three-track grid whose centre column is `min(40rem, 100%)` with 16px inline padding; the cover image may run to 1000px.
+Work cards run one per row on phones and two columns from 640px, with the right column dropped 2.5rem for a loose, hand-placed stagger (row gap 3.5rem to 5rem, column gap 1.75rem to 2.75rem). Sections are separated by large vertical gaps (7rem, 10rem from 640px). The easel strip on Home breaks the container and scrolls sideways with snap, its tiles tilted by a degree or two. Project pages use a three-track grid with a 42rem prose column and the table of contents beside it. About's How I build pins its step list on wide screens beside a stage of sketches; below 1024px each step becomes a dashed sheet with its sketch inline.
+
+Breakpoints follow Tailwind: 640px (two columns, desktop nav), 768px, 1024px (sticky story, larger doodles), 1280px (the hero greeting width relaxes).
 
 ## Elevation & Depth
 
-Nearly flat. Depth is tonal (paper under white card) plus hairline borders. Panels carry one restrained shadow; nothing else lifts at rest.
+Mostly flat: content sits on paper and is separated by dashed hairlines, solid rules and space. Shadow is reserved for things that float above the page: the floating call to action, the tilted easel tiles, the visitor-card dialog, and the sketch window lifted off a photograph. Shadows are warm, long and soft, tinted toward espresso, never grey and never hard-offset.
 
 ### Shadow Vocabulary
-- **Panel shadow** (`0 1px 0 hsl(222 30% 80% / 0.35), 0 8px 24px -16px hsl(228 40% 20% / 0.18)`; dark: `0 1px 0 hsl(0 0% 100% / 0.03), 0 10px 28px -18px hsl(0 0% 0% / 0.75)`): a hairline lip plus a soft, negative-spread drop, on every panel.
-- **Advance ring** (`0 0 0 1px rgb(255 255 255 / 0.28), 0 6px 16px -8px hsl(158 84% 12% / 0.7)`): the one lifted control, so the Advance button reads as the action on the band.
+- **Paper lift** (`box-shadow: var(--card-shadow)`; light: `0 1px 2px hsl(26 30% 20% / 0.06), 0 18px 40px -24px hsl(26 40% 18% / 0.28)`): floating pills, easel tiles, the dialog. Dark uses a near-black drop with a faint top highlight.
+- **Window lift** (`box-shadow: 0 1px 2px hsl(26 30% 10% / 0.12), 0 24px 48px -20px hsl(26 40% 8% / 0.55)`): the sketch window resting on a photo, deeper because it sits on imagery.
 
 ### Named Rules
-**The Hairline First Rule.** Separate with a 1px border or divider before reaching for a shadow. New surfaces use the panel shadow or none; do not invent a second panel elevation.
+**The Only Floaters Cast Shadows Rule.** A surface gets a shadow only if it sits on top of something else (a photo, the scrolling page, a backdrop). Cards in the flow are flat with a dashed hairline.
 
 ## Shapes
 
-Small, practical radii: 8px on panels and code blocks, 6px on buttons, tiles and thumbnails, 4px on chips, the focus outline and inline code, rounded ends on the 4px stage rail segments, no circles on the band. The band's "R" tile is 8px; the favicon tile is a rounded square (14px on a 64px viewBox). Borders are always 1px hairline. Work thumbnails are square with a 1px border; when there is no image, a cobalt tile with the white initial or icon stands in. The header's bottom edge is a 1px hairline. The band is a flat full-bleed rectangle with no curve or angled edge.
+Soft and round throughout. Controls are full pills. Photos are generously rounded (22px work cards, 26px project covers dropping to 20px on phones, 18px Keep reading thumbnails, 16px easel tiles); dashed sheets are 20px, the sketch window 14px, inputs 12px. Inside sketches the boxes are deliberately uneven (9px 11px 8px 12px) and tilted about a degree, alternating, so they read as drawn rather than set. Small rotations of one to two degrees recur on sketch windows, easel tiles and doodles, and straighten on hover.
+
+The footer opens with a wide elliptical arc rising out of the espresso field, so every page ends on a curve rather than a straight edge. Dashed lines mean a drawn boundary (sheets, the sketch window title bar, diagram boundaries, planned paths); dotted lines mean a secondary flow in diagrams.
+
+### Named Rules
+**The One Line Rule.** Every drawn thing uses the same ink line: round caps, round joins, 2.25px, non-scaling, in doodle-ink (which flips to paper in dark). Doodles, drawn nav icons, arrows and underlines all inherit it; nothing is drawn with a thinner, thicker or square-capped line.
 
 ## Components
 
 ### Buttons
-- **Shape:** 6px radius, 40px tall by default, 48px on the band. Semibold 14px (16px on the band). Press nudges down 1px.
-- **Resume (light):** white fill with deep-cobalt text, on the band only. Hover fills with Cobalt Mute.
-- **Advance:** Advance Green fill, white text, arrow icon, with the Advance ring. Hover deepens to hsl(158 84% 22%).
-- **Outline:** card fill, 1px strong hairline. Hover gets a Cobalt Wash fill and a cobalt-link border. Used for the theme toggle and social icon buttons: 40px square, icon-only (the theme toggle is 36px below sm, 40px from sm). Control borders use the strengthened `--input` hairline.
-- **Primary (`.btn-primary`):** link-hue fill with white text (dark text on periwinkle in dark), used for Claim, Get card and Download PNG. While Get card waits for the visitor counter it shows a plain spinner and a cheeky verb that changes every 1.6s ("Cooking…", "Simmering…", "Sharpening pencils…"); reduced motion keeps the verbs and stops the spin. Hover softens to 88% opacity.
-- **Primary / secondary / ghost / link (shadcn variants):** used inside blog post navigation, pagination and tags. Primary is the cobalt-link fill with white text (dark text on periwinkle in dark).
-- **Focus:** global `:focus-visible` is a 2px outline in `--ring` (cobalt in light, periwinkle in dark) with 2px offset and a 4px radius. Inside `.bg-band` the outline is white (#fff), because the ring equals the band colour. The shadcn `ui/button` variants use their own 2px ring with a 2px background-coloured offset instead of the outline.
+Espresso pills that squash when pressed.
+- **Shape:** full pill, 44px tall, 20px side padding; the floating call to action uses 48px.
+- **Primary:** espresso-ink fill with paper text (inverts automatically in dark), label weight.
+- **Hover / Focus:** primary turns cobalt with white text over 250ms; outline fills with linen and its border firms to ink. Pressing squashes the pill to scale(0.94, 0.9) in 90ms and it springs back on a 380ms overshoot curve. Focus is the global 2px cobalt ring at 3px offset.
+- **Outline:** transparent with a pencil border at 70%. **Cream:** espresso-cream fill with espresso text, for use on the espresso field.
+- **Icon button:** a 40px round target with no fill at rest, linen on hover, squash to 0.9 on press; the theme toggle and back-to-top add a faint pencil border.
 
 ### Chips
-- **Style:** 4px radius, 12px/20px text at weight 500, Fog fill with ink text. Variants: amber (status and current stage), cobalt (wash), green (live).
-- **Use:** tags on rows and posts, the status in Details ("Open to projects", theme-aware amber).
+- **Style:** the Tools list on About and the footer tags are outlined pills (pencil at 60% on paper; cream at 75%, 1.5px, on espresso). No filled chips.
+- **State:** footer tags can be picked up, dragged and thrown; they spring home with one or two overshoots and grow slightly while held.
 
-### Cards / Containers (Panel)
-- **Corner style:** 8px. **Background:** card. **Border:** 1px hairline. **Shadow:** panel shadow. **Padding:** 16px mobile, 20px from sm; row lists inside use `overflow: hidden` with dividers and a header row separated by a hairline.
-- Never nest a bordered panel inside a panel; inside, use dividers and rows.
-
-### Rows (Work and Post)
-Dense rows. Work rows are whole-row links to the project's own page (`/projects/[id]`), with a small arrow after the title that shifts 2px right on hover: square thumbnail (56-64px, 80-112px on the Works page; a cobalt letter tile when no cover image exists), Instrument Sans title with an optional status chip, an optional mono role and year line on the Works page, description, chips. The home page clamps descriptions to three lines; the Works page shows them in full inside one "All works" panel. The project page uses the blog reading layout: the band carries the title, description, status chip, role and year and tags; the body is `prose-lg` in a 40rem column with the sticky "On this page" rail on wide screens, and previous and next project links at the end. Post row: mono date column (128px, hidden below sm and moved under the title), title, description, reading time, chips. On rows (work and post), hover fills the row with Cobalt Wash and turns the title cobalt-link.
-
-### Architecture Diagram
-Inline SVG figure for project write-ups (`src/components/diagrams/`), drawn on a narrow 300-unit canvas so its 12px labels stay legible on phones (about 15px on desktop, at most 380px wide). Every colour is a theme token, so it follows light and dark: key nodes use Cobalt Wash fill with the link-hue stroke and Wash Ink text, plain nodes the page ground with the strong hairline, flow arrows the link hue at 1.5px, monitoring a dotted muted line, and grouping boundaries dashed strong hairlines with muted labels. It sits directly on the panel (no card around it), carries an `aria-labelledby` title and description, and a caption that explains the line styles in theme-neutral words.
-
-### Motion
-Shared tokens live in `:root`: `--ease-out-expo` (cubic-bezier(0.16, 1, 0.3, 1), for arrivals), `--ease-reveal` (cubic-bezier(0.4, 0, 0.2, 1), for the full-screen reveal only), `--dur-fast` 150ms, `--dur-base` 250ms and `--dur-reveal` 650ms. Every effect has a reduced-motion path and content is visible without JavaScript.
-- **Theme reveal.** The new theme grows as a circle from the centre of the toggle button (View Transitions API, 650ms), the same in both directions; the moon and sun swap with a 250ms rotate and scale. It is scoped to `html.theme-reveal` so page-navigation transitions are untouched. `--ease-reveal` is used because out-expo would cover most of the screen in about 130ms and read as a flash. No support or reduced motion means an instant switch; a second click skips the running transition. The token is read with its unit (the minifier rewrites 650ms as .65s), and the animation uses `fill: forwards` so the clip does not snap back before the transition ends.
-- **Reading progress.** A 2px line in the link hue on the header's bottom hairline, driven by a CSS scroll timeline on post and project pages; hidden where scroll timelines are unsupported. It is a readout of scroll position, so it stays under reduced motion.
-- **Copy email.** A 32px icon button beside the email in Details; the copy icon swaps to a check for 1.6s (150ms) and a polite live region says "Email address copied". Reduced motion keeps the swap, without the easing.
-- **Claim card.** The dialog fades and rises 8px over 250ms; a fresh card settles in over 350ms (from 97% with a slight tilt, out-expo); the Shuffle icon turns once per click (350ms); the preview tilt eases over 250ms. Reduced motion removes the tilt and the fades.
-- **Nav underline.** One 2px element springs from the previous tab to the active one (underdamped, about 0.45 damping ratio: a single overshoot and rebound, settling in roughly 600ms; the width lags the position slightly so the bar stretches). It starts where the old underline ended because the header is re-rendered on each navigation. Reduced motion jumps straight to the tab; without JS a static underline on the active link is shown.
-- **Activity trail.** With a mouse or pen, cells under the pointer light in the link hue with a soft glow and fade over about 1.1s (smoothstep tail), following the path even when the pointer moves fast. Off for touch and reduced motion.
-- **Diagram draw.** The AuthScale architecture draws itself once when scrolled to, in about 1.3s: boundaries, then each line and node in the order requests travel, with arrowheads arriving as lines land. The script arms the hidden start state only when the figure is below the fold and motion is allowed; otherwise it is static and complete.
-
-### Back to Top
-A 40px outline icon button (6px radius, up arrow) fixed bottom-right (16px mobile, 24px from sm). It fades and rises in after about 1.5 screens of scrolling, hides while the footer is on screen so it never covers the footer icons, and does not exist on short pages. Click scrolls to the top (instant under reduced motion) and moves focus to `main` so keyboard users continue from the top.
+### Cards / Containers
+- **Corner Style:** 20px for sheets, 22px for photo cards.
+- **Background:** paper-card for sheets; photos fill their card edge to edge over a linen placeholder.
+- **Shadow Strategy:** flat (see Elevation & Depth); only floating things lift.
+- **Border:** sheets use a 1px dashed pencil border at 55%. Photo cards have no border.
+- **Internal Padding:** 24px on phones and 40px (56px sides from 1024px) on the Claim Yours sheet; 20 to 24px on story sheets.
 
 ### Inputs / Fields
-One field, in the Claim Yours dialog: "Good Name", a 44px-tall text input (16px text so phones do not zoom), 6px radius, the strong `--input` hairline, page-ground fill; invalid state is a destructive border with a message below, and the error clears on typing. Contact elsewhere is a mailto action.
+- **Style:** 44px tall, paper fill, 1px pencil stroke, 12px corners.
+- **Focus:** the global cobalt ring.
+- **Error:** the border turns error-red with a short red message under the field.
 
 ### Navigation
-Sticky white header, 56px, hairline bottom. Wordmark left (Instrument Sans bold, no mark). Tabs (Overview, Works, Blog) sit right in 14px semibold with a mono count chip (hidden below sm). Active tab is cobalt-link with a 2px underline flush to the header's bottom edge, which springs between tabs (see Motion); inactive is Slate Text, going to ink on hover. Theme toggle is an outline icon button, 36px below sm and 40px from sm (moon in light, sun in dark). Sub-pages show a mono breadcrumb on the band. There is no hamburger; the three tabs fit on mobile.
+- **Style:** the handwritten "rohan" wordmark centred, two links on each side in Hanken Grotesk (0.95rem); inactive links in warm gray, ink on hover.
+- **Active:** ink text with a short hand-drawn cobalt scribble under it.
+- **Mobile:** a two-stroke drawn menu icon opens a full-screen paper sheet that grows as a circle from the button; links are huge serif words that rise in with a slight tilt, the current one in italic ink, with a butter star doodle in the corner and the theme toggle at the foot.
 
-### Stage Rail (signature)
-Four equal segments in a row along the band's bottom edge, 4px tall with a 4px radius (rounded ends) and a 6px gap (8px from sm), one per stage: Applied, Screening, Interview, Offer, each with its label below (12px label style, 14px from sm). There are no dots, halo or label pill, so the rail stays light on a phone. Completed stages fill their segment white and set the label in white; the current stage half-fills its segment in Stage Amber (in progress) and sets its label in Stage Amber, bold; future segments are 22% white with Cobalt Mute labels. Home loads at Screening (index 1), the reached segments filling in from the left one after another (180ms stagger). "Advance to interview" moves the rail to Interview, then after 900ms opens the prefilled mailto (immediately under reduced motion). The rail returns to Screening on window focus or after 7 seconds, because the email may never be sent. Segment fills ease over 600ms and label colour over 300ms on the expo-out curve; once the rail has moved, the intro animation is dropped (`data-settled`) so stage changes run through the transition. It announces stage changes through a polite live region. The fill-in intro plays on a fresh load or reload; on a client-side return to Home it arrives already settled (`html[data-rail-seen]`, set before paint).
+### Work Card
+A large rounded photograph (4:3.2) with the warm grade, a paper sketch window tilted -2deg in the lower left, and the caption below in serif with the project name and role in grotesk on the right. On hover the photo slowly scales to 1.06, the window straightens and lifts 4px, and an espresso "View case study" pill trails the cursor; on touch the pill rests in the top-right corner.
 
-### Name Block (signature)
-The profile band opens with a white "R" tile in band-coloured Instrument Sans 800, 8px radius, beside the name. Below sm the tile is 80px square and top-aligned with the name. From sm the row stretches (`items-stretch`): the tile is 116px wide (7.25rem) and fills the row height, the h1 is trimmed with negative em margins (-0.128em at sm, -0.075em below) and the subtitle carries -0.41em below, so the tile's top matches the top of the "Rohan" ink and its bottom sits on the subtitle baseline. The subtitle ("SWE at TechCrafter · BTech CSE, JSSATE") stacks role and education on two lines below sm and shows the "·" separator only from sm. Keep the tile, name and subtitle as one unit; do not re-space them independently.
+### Sketch Window
+A small paper window with three drawn dots, a mono filename ("aegis.sketch"), and a row of hand-drawn boxes joined by drawn arrows; the first box is washed in butter. It stays light paper with espresso ink in both themes, because it is a physical object resting on a photo.
 
-### Identity Assets
-The favicon set (favicon.svg, favicon.ico, 16/32 PNG, apple-touch-icon, android icons, mstile, safari-pinned-tab.svg) is a cobalt (#2440F5) tile with a white "R" (outlined from the earlier display face). The share images (`twitter-card.png` for home, `1200x630.png` for posts) are cobalt cards carrying the tile, name and (home only) the segmented stage rail. The `theme-color` meta follows the site's theme, not just the OS: #2440F5 in light, #192EB8 in dark, switched by `syncThemeColor` (Head.astro) on load, navigation and every toggle. Project share cards (`public/static/og/<id>.png`, from `npm run og`) use the same cobalt style with the tile, wordmark, project name, role, year, status chip and up to five tags.
+### Drawn Underlines
+Headlines that open a section carry a short double-stroke cobalt scribble beneath them (up to 7.5rem wide). Inline links carry a single faint cobalt scribble that dims with the link on hover.
 
-### Crab Companion
-A small pixel crab (12x12 grid: a wide block body with a square arm each side, square eyes and four short legs; drawn in code as SVG rects, 4px per pixel from sm and 3px on phones) that roams the home page on its own. It stands on the top edges of marked blocks (`data-crab-perch`: the name, the R tile, Resume, Interview me?, the rail, each panel, the footer), hops between near ledges, walks along them, naps, and uses a rope to go up or down to far ledges. The name and R tile are hop-only (`data-crab-perch="hop"`) so no rope hangs across the text. It arrives on a rope from above 0.7s after load. Colour comes from `--crab`, `--crab-shade`, `--crab-ink` and `--crab-rope` (the one illustrative exception to the signal-colour rule; ink eyes, white for the "!" and "z" marks). Touching it (pointerdown) triggers a random reaction: a startled jump with a "!" and a run away from the pointer, a claw wave, or a spinning hop; three pokes in a few seconds make it run farther. Mid-air or on a rope it can only gasp. Only painted pixels take a poke, so the empty parts of its box never block a tap. A small toggle turns it off: the same 40px outline icon button as Back to top, bottom-left, showing only the crab glyph: crab-orange when on, grey and dimmed when off (`role="switch"`, `aria-checked`, and a tooltip saying what a click does). It fades away over the footer like Back to top and the choice is kept in `localStorage` key `crab`. It is home-only, decorative (`aria-hidden`), paused while the tab is hidden, and not rendered at all under `prefers-reduced-motion` (the toggle is hidden too). Layer is `z-index` 15: above panels, under the sticky header.
-### Stack Tiles
-One row of three identical tiles (Docker, AWS, Node.js), 8px gaps: 1px hairline, 6px radius, paper fill, a 24px monochrome simple-icons glyph in currentColor above a 12px medium label. No brand colours, so every tile is theme-safe and equal in weight.
+### Experience Accordion
+Rows split by hairlines: org in label weight, role in warm gray, dates in mono on the right, and a drawn plus that rotates to a cross (135deg, spring curve) as the row opens with a height transition.
 
-### Claim Yours and the Visitor Card
-A panel at the foot of the aside: title, two lines of text and one Claim button, nothing else. Claim opens a centred native `<dialog>` (26rem max, 8px radius, cobalt-tinted shadow, dimmed backdrop, focus trapped, Esc and backdrop click close, focus returns to Claim). Step one asks for the Good Name; step two shows the card with Shuffle, Download PNG and Change name. The name is cleaned (control characters and repeated spaces removed, 24 characters) and never leaves the browser.
-- **Card.** Drawn on a 1200x1800 canvas (2:3) with 36px corners left transparent in the PNG. A large art block (one of horizon, orbit rings, layered ridges, dome), the name in Instrument Sans 800 (shrinks, or wraps to two lines), a mono caption ("CALM EXPLORER"), an outlined info strip (Earth, hatched cell, date and time in IST), "DOWNLOADED FROM rohandev.online" with the R tile, and two or three round worn-ink stamps in random places, never over the name. The pill on the art shows "VISITOR No. N" from the counter, or "CARD ID xxxx" when the counter is unreachable (no invented rank).
-- **Colour.** Every card draws a new base hue kept at least 24 degrees from the last six (stored in `localStorage`), one of five schemes, a tinted paper ground (about one in seven is deep), and ink chosen for at least 4.5:1 (the name is above 11:1). The card is a generated artifact, so it does not follow the site theme.
-- **Holo.** About one card in four gets baked-in rainbow foil, micro-lines and glints over the art and frame. The preview also tilts up to 5 degrees with a moving sheen on desktop pointers; touch and reduced motion get a still card.
-- **Download.** PNG named `rohandev-card-<name>.png`; on phones the share sheet is used when available so "Save Image" works.
-
-### Details Rail
-Key-value list: label in Slate Text left, value right-aligned at medium weight, links in cobalt-link with a 30% underline, rows separated by dividers. A Resume link card follows (40px icon tile in Cobalt Wash, "Opens on Google Drive" as a sans caption).
-
-### Activity
-The activity panel is a 26-week contribution grid of 3px-gapped square cells stepping through Fog then 25/50/75/100% of the link hue. It renders nothing when its data is missing.
+### Footer
+A curved espresso field: arc top, a large two-line serif closer with draggable tags around it, a short invitation with pale-cobalt links, then the wordmark, link columns, a slowly turning ring stamp with a butter star, and the theme toggle.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** anchor every page with a full-width cobalt band, and let the band's contents (rail, Resume, Advance) stay theme-invariant.
-- **Do** use hairline borders and dividers for structure; reserve the panel shadow for panels and the Advance ring for the one action button.
-- **Do** set dates, counts, IDs, URLs and breadcrumbs in JetBrains Mono with tabular numerals.
-- **Do** keep icons monochrome (currentColor), including tech-stack glyphs.
-- **Do** keep browser surfaces themed: selected text on the band is white with cobalt text, row focus rings are drawn inside the row (rows live in overflow-hidden panels), and every hover style applies only where a real hover exists so taps do not leave rows highlighted.
-- **Do** use the shared motion tokens (out-expo for arrivals, `--ease-reveal` for the theme reveal) and honour `prefers-reduced-motion`. Check the timing token's unit if it is read in JavaScript.
-- **Do** write the theme choice to localStorage under "theme" and apply it before paint; follow the system until the visitor chooses.
-- **Do** lift cobalt text to periwinkle in dark and keep cobalt as a fill only on the band.
-- **Do** draw focus outlines in white inside the cobalt band and in `--ring` everywhere else; keep control borders at the `--input` hairline so they hold 3:1.
+- **Do** draw every new illustration, icon or arrow with the shared ink line (2.25px, round caps and joins, non-scaling, doodle-ink).
+- **Do** keep doodle fills inside drawings and set them slightly off the line, like a brush pass.
+- **Do** set statements in Gambetta at 400 and split them into ink and warm gray, with italic for the turned phrase.
+- **Do** make every control a pill that squashes on press and springs back.
+- **Do** define any new colour for both `:root` and `.dark` and check AA contrast in both.
+- **Do** gate hover effects to `(hover: hover)` and give every new animation a reduced-motion path.
 
 ### Don't:
-- **Don't** open a page with a hero-plus-project-card-grid, or restyle the site as a dark bento.
-- **Don't** add a logo mark to the header or next to the wordmark; the "R" tile belongs to the profile band's name block.
-- **Don't** colour tech-stack icons in their brand hues.
-- **Don't** introduce a fourth signal colour or use green and amber decoratively.
-- **Don't** use pure black or pure white for dark-theme ground and text.
-- **Don't** stack bordered panels inside panels, or add a second shadow level.
-- **Don't** set body copy or headings in mono, or add a third proportional typeface.
-- **Don't** hide or delay content behind entrance animation beyond the rail's own draw-in.
-
-## Not canonized (build carries, not rules)
-
-- Two focus treatments coexist: the global outline and the shadcn `ui/button` ring with offset. Prefer the global outline for new controls.
-
-## Easel (art gallery)
-
-The one deliberate break from the paper-and-cobalt system, scoped to `/easel`: a gallery room that follows the site theme (`--room`, `--room-ink`, `--room-mute`, `--room-line`: warm off-white in light, near-black in dark). The interface recedes: pieces hang at one eye line in thin frames with a Hanken placard (title, then year and medium in muted text). On desktop the room pins under the header and vertical scroll pans the wall sideways (GSAP ScrollTrigger, `ease: none`, light scrub); the nearest piece is lit and scaled slightly while others dim, the pieces drift in parallax, and a hairline progress bar and mono counter sit at the edges. The entry is one dim-up. On phones the wall becomes one piece per screen, top to bottom. The lightbox grows from the thumbnail with an expo ease, supports wheel and pinch zoom, double-tap, drag pan, swipe, arrow keys and Esc, and loads the full-resolution file only when zoomed. Reduced motion gets a plain scrolling wall and an instant viewer. The Home tile stays inside the system: a normal panel with a four-thumbnail strip and an "Open gallery" arrow link.
+- **Don't** use cobalt for anything but links, focus, selection and the current page.
+- **Don't** use JetBrains Mono for headlines, buttons, or labels set above headlines.
+- **Don't** set page type in Instrument Sans; it exists for the visitor-card canvas only.
+- **Don't** add shadows to cards in the flow, and never use hard-offset shadows.
+- **Don't** bring back the candidate-record devices (cobalt band, hairline panels, stage rail) or the black bento and pixel fonts.
+- **Don't** use emojis or em dashes anywhere (owner rule).

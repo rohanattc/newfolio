@@ -1,0 +1,168 @@
+---
+import SketchWindow from '@/components/SketchWindow.astro'
+import type { Work } from '@/lib/works'
+import { Image } from 'astro:assets'
+
+interface Props {
+  work: Work
+  /** Above the fold: load eagerly. */
+  eager?: boolean
+  class?: string
+  /** Show the little system sketch on the photo. */
+  sketch?: boolean
+}
+const { work, eager = false, class: className, sketch = false } = Astro.props
+const when = work.year ?? work.status
+const meta = [work.role, when].filter(Boolean).join(' · ')
+---
+
+<a href={`/projects/${work.id}`} class:list={['work-card group block no-underline', className]} data-work-card>
+  <div class="wc-photo">
+    {
+      work.image ? (
+        <Image
+          src={work.image}
+          alt=""
+          widths={[480, 800, 1200, 1600]}
+          sizes="(min-width: 1024px) 560px, (min-width: 640px) 46vw, 92vw"
+          loading={eager ? 'eager' : 'lazy'}
+          class="wc-img"
+        />
+      ) : (
+        <div class="wc-img bg-secondary" />
+      )
+    }
+    <span class="wc-grade" aria-hidden="true"></span>
+    {sketch && <SketchWindow id={work.id} class="wc-window" />}
+    <span class="wc-pill" data-case-pill aria-hidden="true">
+      View case study
+      <svg viewBox="0 0 20 10" class="h-2.5 w-4"><path d="M1.5 5.4C6 4.6 11.4 5.2 17.6 5M13.6 1.6L17.8 5L13.4 8.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </span>
+  </div>
+  <div class="mt-4 flex items-start justify-between gap-x-6 gap-y-1 max-[420px]:flex-col">
+    <h3 class="serif max-w-[24ch] text-[1.25rem] leading-[1.12] sm:text-[1.38rem]">
+      {work.caption ?? work.name}
+    </h3>
+    <p class="flex-shrink-0 pt-1 text-sm text-muted-foreground min-[421px]:text-right">
+      <span class="text-foreground">{work.name}</span>
+      {meta && <span> &bull; {meta}</span>}
+    </p>
+  </div>
+  {work.shape && <p class="mt-1.5 text-sm text-muted-foreground">{work.shape}</p>}
+</a>
+
+<style>
+  .wc-photo {
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    aspect-ratio: 4 / 3.2;
+    background: hsl(var(--secondary));
+    isolation: isolate;
+  }
+  .wc-photo :global(.wc-img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.02);
+    transition:
+      transform 1100ms var(--ease-out-expo),
+      filter 900ms var(--ease-out-expo);
+  }
+  /* A light warm grade so every photo sits in the paper palette */
+  .wc-grade {
+    position: absolute;
+    inset: 0;
+    background: hsl(32 70% 52% / 0.14);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+  :global(.dark) .wc-grade {
+    background: hsl(24 40% 6% / 0.28);
+    mix-blend-mode: normal;
+  }
+  .wc-photo :global(.wc-window) {
+    position: absolute;
+    left: 5%;
+    bottom: 7%;
+    max-width: 90%;
+    transform: rotate(-2deg);
+    transform-origin: left bottom;
+    transition: transform 900ms var(--ease-out-expo);
+  }
+  .wc-pill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.95rem;
+    border-radius: 999px;
+    background: hsl(var(--espresso));
+    color: hsl(var(--espresso-foreground));
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  /* Touch: the pill rests in the corner. */
+  @media (hover: none) {
+    .wc-pill {
+      left: auto;
+      bottom: auto;
+      right: 0.9rem;
+      top: 0.9rem;
+    }
+  }
+  /* Mouse: the pill follows the cursor while over the photo. */
+  @media (hover: hover) {
+    .wc-pill {
+      opacity: 0;
+      transform: translate(var(--px, 50%), var(--py, 50%)) translate(-50%, -50%) scale(0.6);
+      transition:
+        opacity 250ms var(--ease-out-expo),
+        transform 450ms var(--ease-out-expo);
+    }
+    .work-card:hover .wc-pill {
+      opacity: 1;
+      transform: translate(var(--px, 50%), var(--py, 50%)) translate(-50%, -50%) scale(1);
+    }
+    .work-card:hover :global(.wc-img) {
+      transform: scale(1.06);
+    }
+    .work-card:hover :global(.wc-window) {
+      transform: translateY(-4px) rotate(0deg);
+    }
+  }
+  .work-card:focus-visible .wc-pill {
+    opacity: 1;
+  }
+  .work-card:focus-visible {
+    outline-offset: 6px;
+    border-radius: 22px;
+  }
+</style>
+
+<script>
+  // The case-study pill trails the cursor across the photo (mouse only).
+  function initCasePills() {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
+    document.querySelectorAll<HTMLElement>('[data-work-card]').forEach((card) => {
+      if (card.dataset.bound) return
+      card.dataset.bound = 'true'
+      const photo = card.querySelector<HTMLElement>('.wc-photo')
+      const pill = card.querySelector<HTMLElement>('[data-case-pill]')
+      if (!photo || !pill) return
+      photo.addEventListener('pointermove', (event) => {
+        const box = photo.getBoundingClientRect()
+        pill.style.setProperty('--px', `${event.clientX - box.left}px`)
+        pill.style.setProperty('--py', `${event.clientY - box.top}px`)
+      })
+    })
+  }
+  document.addEventListener('astro:page-load', initCasePills)
+</script>

@@ -1,0 +1,50 @@
+---
+import type { Shape } from '@/lib/doodles/shapes'
+
+interface Props {
+  shape: Shape
+  class?: string
+  /** Extra stroke weight for large drawings seen at a distance. */
+  weight?: number
+}
+
+const { shape, class: className, weight } = Astro.props
+
+const FILL: Record<string, string> = {
+  sky: 'hsl(var(--doodle-sky))',
+  leaf: 'hsl(var(--doodle-leaf))',
+  tomato: 'hsl(var(--doodle-tomato))',
+  butter: 'hsl(var(--doodle-butter))',
+  ink: 'hsl(var(--doodle-ink))',
+  paper: 'hsl(var(--background))',
+}
+const colour = (fill?: string) => fill && fill !== 'ink' && fill !== 'paper'
+---
+
+<svg
+  viewBox={shape.viewBox}
+  class:list={['doodle-svg overflow-visible', className]}
+  aria-hidden="true"
+  focusable="false"
+  style={weight ? `--ink-w:${weight}px` : undefined}
+>
+  {
+    shape.parts.map((part) => (
+      <>
+        {colour(part.fill) && (
+          <path d={part.d} class="doodle-fill" fill={FILL[part.fill!]} transform="translate(2.2 1.8)" />
+        )}
+        {part.stroke === false ? (
+          <path d={part.d} class="doodle-dot" fill={FILL[part.fill ?? 'ink']} />
+        ) : (
+          <path
+            d={part.d}
+            class="ink doodle-line"
+            pathLength="1"
+            style={part.fill === 'paper' ? `fill:${FILL.paper}` : undefined}
+          />
+        )}
+      </>
+    ))
+  }
+</svg>

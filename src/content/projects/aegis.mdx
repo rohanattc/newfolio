@@ -1,13 +1,18 @@
 ---
 name: "AEGIS"
 order: 1
-description: "An AI-enabled industrial safety platform designed to turn existing workplace monitoring systems into proactive tools for detecting hazards, monitoring conditions, and supporting safer operations."
+description: "An AI-enabled industrial safety platform designed to turn existing workplace monitoring systems into proactive tools for detecting hazards, monitoring conditions, and supporting safer operations. Built as independent services that each emit structured safety events."
 tags: ["Artificial Intelligence", "Computer Vision", "Industrial Safety", "Analytics"]
-# image: "../../assets/projects/cover-aegis.png"   (uncomment once the cover file is added)
+image: "../../assets/projects/cover-aegis.jpg"
+caption: "Turning factory cameras into early safety warnings"
+shape: "Independent detection services, one event stream"
+credit: "Photo by Declan Sun on Unsplash"
 role: "Solo"
 year: 2026
 status: "In progress"
 ---
+
+import AegisArchitecture from '@/components/diagrams/AegisArchitecture.astro'
 
 ## Overview
 
@@ -51,6 +56,12 @@ The platform is being developed as a modular system where each safety capability
 A common processing approach allows individual safety results to be converted into structured events that can eventually be stored, visualized, and used by an alerting layer. This separation keeps the detection logic independent from application-level concerns such as storage, reporting, and notifications.
 
 A major part of the engineering work has been organizing several independently developed capabilities into a consistent architecture that can run together as a single industrial safety platform.
+
+## Architecture
+
+Cameras and environmental sensors feed a set of independent safety capabilities. Each one turns its own inputs into a structured safety event, and everything downstream (storage, reporting and, later, alerts) only ever reads those events.
+
+<AegisArchitecture />
 
 ## Engineering focus
 
