@@ -16,7 +16,7 @@ const right = works.filter((_, i) => i % 2 === 1)
 const shape = (col: number, row: number) => ((col + row) % 2 === 0 ? 'wide' : 'tall')
 
 const github = SOCIAL_LINKS.find((l) => l.label === 'GitHub')!.href
-const twitter = SOCIAL_LINKS.find((l) => l.label === 'Twitter')!.href
+const linkedin = SOCIAL_LINKS.find((l) => l.label === 'LinkedIn')!.href
 
 // Person structured data for search engines: only facts already shown on the site.
 const personLd = {
@@ -26,7 +26,7 @@ const personLd = {
   jobTitle: 'Software Engineer',
   worksFor: { '@type': 'Organization', name: PROFILE.employer },
   url: SITE.SITEURL,
-  sameAs: [github, twitter],
+  sameAs: [github, linkedin],
 }
 ---
 

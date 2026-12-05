@@ -5,7 +5,7 @@ import { MAILTO, SOCIAL_LINKS } from '@/consts'
 import { Icon } from 'astro-icon/components'
 
 const github = SOCIAL_LINKS.find((l) => l.label === 'GitHub')!.href
-const twitter = SOCIAL_LINKS.find((l) => l.label === 'Twitter')!.href
+const linkedin = SOCIAL_LINKS.find((l) => l.label === 'LinkedIn')!.href
 ---
 
 <footer class="mini-foot">
@@ -28,8 +28,8 @@ const twitter = SOCIAL_LINKS.find((l) => l.label === 'Twitter')!.href
       <a href={github} target="_blank" rel="noopener" class="mini-link" aria-label="GitHub">
         <Icon name="simple-icons:github" class="size-4" />
       </a>
-      <a href={twitter} target="_blank" rel="noopener" class="mini-link" aria-label="Twitter">
-        <Icon name="simple-icons:x" class="size-3.5" />
+      <a href={linkedin} target="_blank" rel="noopener" class="mini-link" aria-label="LinkedIn">
+        <Icon name="simple-icons:linkedin" class="size-3.5" />
       </a>
     </div>
   </div>

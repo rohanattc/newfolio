@@ -36,7 +36,7 @@ The site is a working developer's own site, not a template. It carries real proj
 ## Brand Commitments
 
 - Name: Rohan; site title `rohandev`.
-- Handles: GitHub `rohanongithub`, Twitter `rohxnp`.
+- Handles: GitHub `rohanongithub`, LinkedIn `rohxnp` (https://www.linkedin.com/in/rohxnp/).
 - Status line to preserve: "Open to projects". Current role: SWE at TechCrafter.
 - The old look (black bento, pixel fonts, dark-only) was replaced at the owner's request and is not binding.
 

@@ -66,7 +66,7 @@ export const HERO = {
 
 export const SOCIAL_LINKS: Link[] = [
   { href: 'https://github.com/rohanongithub', label: 'GitHub' },
-  { href: 'https://twitter.com/rohxnp', label: 'Twitter' },
+  { href: 'https://www.linkedin.com/in/rohxnp/', label: 'LinkedIn' },
   { href: 'mailto:rohanwith1011@gmail.com', label: 'Email' },
 ]
 
